@@ -14,6 +14,7 @@ import { applySchemaPrice } from '../lib/price.js';
 import { CART_JS_URL, CATALOGUE_URL } from '../lib/assets.js';
 import { schemaFor, stripPasteResidue, normalizePhone } from '../lib/schema.js';
 import { skipLink } from '../lib/chrome.js';
+import { GA4_TAG } from '../lib/analytics.js';
 import Header from '../components/Header.astro';
 import Offcanvas from '../components/Offcanvas.astro';
 import Footer from '../components/Footer.astro';
@@ -35,7 +36,7 @@ const head = normalizePhone(rewrite(applySchemaPrice(applySeo(page.head, page.ro
   (extraSchema ? '\n' + extraSchema + '\n' : '') +
   (needsRecaptcha && !page.head.includes('recaptcha/api.js')
     ? `\n<script src="${RECAPTCHA_SRC}" async defer></script>\n`
-    : '');
+    : '') + GA4_TAG;
 const OPEN_MAIN = '<div id="main-container" class="site">\n\t\t\t';
 const SEP_HEADER = '\n\t\t\t\t';
 const SEP_OFFCANVAS = '\n\t\t\n\t\t';
