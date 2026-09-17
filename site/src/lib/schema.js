@@ -189,6 +189,64 @@ export function schemaFor(page) {
 }
 
 /**
+ * Offer freshness.
+ *
+ * The capture froze WooCommerce's `priceValidUntil` at the moment the site was
+ * crawled -- one fixed timestamp per product, roughly a year out from whenever
+ * that product was last saved in WordPress. A static export never revisits it,
+ * so those dates were counting down: the bulk of the catalogue expired on
+ * 2026-11-13 and the rest on 2027-01-14.
+ *
+ * Google drops an Offer whose priceValidUntil has passed, and a Product with no
+ * valid Offer stops being merchant-eligible. It fails silently -- no error in
+ * Search Console, no change on the page, the listings simply stop. A sibling
+ * site in this portfolio was found carrying dates that had expired in 2024 on
+ * half its offers, months after the fact, with nobody the wiser.
+ *
+ * So the date is computed here rather than stored anywhere: build date plus one
+ * year, recalculated on every deploy. There is no literal to go stale, and the
+ * check in ./offercheck.js fails the build if one ever comes back.
+ *
+ * `itemCondition` is added in the same pass. The capture omitted it on all 123
+ * offers; Google lists it among the fields it reads on a merchant listing, and
+ * custom boxes printed to order are new goods, so the value is not a guess.
+ */
+const BUILD_TIME = new Date();
+
+/** Build date + one year, in the same offset format the capture used. */
+export const PRICE_VALID_UNTIL = (() => {
+  const d = new Date(BUILD_TIME);
+  d.setUTCFullYear(d.getUTCFullYear() + 1);
+  return d.toISOString().replace(/\.\d+Z$/, '+00:00');
+})();
+
+const ITEM_CONDITION = 'https://schema.org/NewCondition';
+
+/**
+ * Refresh every Offer in a captured head.
+ *
+ * Deliberately a string rewrite rather than a parse-and-reserialise: the head
+ * is kept byte-for-byte from WordPress so parity audits stay meaningful, and
+ * the Product nodes carry aggregateRating and review blocks that must not be
+ * touched. Rewriting only the two keys leaves every other byte -- including
+ * every rating -- exactly as captured.
+ *
+ * Applied to all 76 pages that carry a Product node, which is the 69 product
+ * pages plus the 7 product-category archives; the archives inline a full
+ * priced Product per tile, so a fix aimed only at /product/ would have left
+ * 54 of the 123 offers to expire.
+ */
+export function refreshOffers(head) {
+  if (!head || !head.includes('"priceValidUntil"')) return head;
+  return head
+    // Re-applied below, so a head that already carries one cannot end up with
+    // two. Nothing in the capture has one today.
+    .replace(/,"itemCondition":"[^"]*"/g, '')
+    .replace(/"priceValidUntil":"[^"]*"/g,
+      `"priceValidUntil":"${PRICE_VALID_UNTIL}","itemCondition":"${ITEM_CONDITION}"`);
+}
+
+/**
  * Strip the editor's paste residue.
  *
  * Nine product pages carry the markup ChatGPT's own interface wraps around a

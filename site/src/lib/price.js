@@ -34,6 +34,8 @@ const PRICE = prices[0];
 
 const money = (n) => catalogue.currencySymbol + Number(n).toFixed(catalogue.decimals);
 const amount = money(PRICE);
+/** The figure itself, as every surface prints it. Asserted by ./offercheck.js. */
+export const PRICE_TEXT = Number(PRICE).toFixed(catalogue.decimals);
 const LABEL = 'Starting from';
 
 /** Grid tiles: label the amount, and correct any figure the capture froze in. */

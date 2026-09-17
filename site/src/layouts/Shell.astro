@@ -12,7 +12,8 @@ import { applySeo } from '../lib/seo.js';
 import { RECAPTCHA_SRC } from '../lib/protect.js';
 import { applySchemaPrice } from '../lib/price.js';
 import { CART_JS_URL, CATALOGUE_URL } from '../lib/assets.js';
-import { schemaFor, stripPasteResidue, normalizePhone } from '../lib/schema.js';
+import { schemaFor, stripPasteResidue, normalizePhone, refreshOffers } from '../lib/schema.js';
+import { assertOffers } from '../lib/offercheck.js';
 import { skipLink } from '../lib/chrome.js';
 import { GA4_TAG } from '../lib/analytics.js';
 import Header from '../components/Header.astro';
@@ -32,11 +33,20 @@ const extraSchema = [
     JSON.stringify(b).replace(/<\/script/gi, '<\\/script') + '</script>'),
 ].filter(Boolean).join('\n');
 
-const head = normalizePhone(rewrite(applySchemaPrice(applySeo(page.head, page.route)))) +
+// refreshOffers recomputes priceValidUntil from the build date, so the offers
+// cannot expire the way the captured literals were about to -- see
+// src/lib/schema.js. Everything else in the captured node, ratings included,
+// is left byte-for-byte alone.
+const head = normalizePhone(rewrite(refreshOffers(applySchemaPrice(applySeo(page.head, page.route))))) +
   (extraSchema ? '\n' + extraSchema + '\n' : '') +
   (needsRecaptcha && !page.head.includes('recaptcha/api.js')
     ? `\n<script src="${RECAPTCHA_SRC}" async defer></script>\n`
     : '') + GA4_TAG;
+
+// Build gate: any route that renders a Product node proves its offers are
+// readable, or the build fails. Covers the category archives too, which inline
+// a priced Product per tile.
+assertOffers(head, page.route);
 const OPEN_MAIN = '<div id="main-container" class="site">\n\t\t\t';
 const SEP_HEADER = '\n\t\t\t\t';
 const SEP_OFFCANVAS = '\n\t\t\n\t\t';

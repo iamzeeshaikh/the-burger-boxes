@@ -5,8 +5,9 @@ import Shell from '../layouts/Shell.astro';
 import QuoteSection from '../components/QuoteSection.astro';
 import GuideList from '../components/GuideList.astro';
 import { protectForms } from '../lib/protect.js';
-import { applyPricing } from '../lib/price.js';
+import { applyPricing, PRICE_TEXT } from '../lib/price.js';
 import { stripPasteResidue, normalizePhone } from '../lib/schema.js';
+import { assertPriceVisible } from '../lib/offercheck.js';
 
 // `_404` is served by src/pages/404.astro and `_search` by the /?s= endpoint,
 // so neither is built as a normal route.
@@ -37,6 +38,9 @@ const showGuides = page.route === '/category/information/';
 const { html: guarded, needsScript } = protectForms(rewrite(page.content));
 // Every displayed price is a from-price, and each product page states its own.
 const content = normalizePhone(stripPasteResidue(applyPricing(guarded, page.route)));
+// A priced Product node on a page that never prints the price is the Merchant
+// Center mismatch; fail the build rather than ship one.
+assertPriceVisible(page.head, content, page.route, PRICE_TEXT);
 ---
 <Shell page={page} needsRecaptcha={needsScript || showQuote}>
   <Fragment set:html={content} />
