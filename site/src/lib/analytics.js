@@ -19,3 +19,19 @@ export const GA4_TAG =
   // built-in gtag "generate_lead" call so the click is not counted twice.
   `<script>document.addEventListener('joinchat:open',function(e){if(typeof gtag==='function')gtag('event','whatsapp_click',{link_url:(e.detail&&e.detail.link)||'',link_text:'joinchat'});});` +
   `document.addEventListener('joinchat:event',function(e){e.preventDefault();});</script>\n`;
+
+// Microsoft Clarity — heatmaps, session recordings, rage/dead clicks and form
+// drop-off. Packaging-portfolio project yk7d21q01g. Emitted from the same
+// constant as GA4 so both renderers stay byte-identical.
+export const CLARITY_ID = 'yk7d21q01g';
+
+export const CLARITY_TAG =
+  `<!-- Microsoft Clarity -->\n` +
+  `<script type="text/javascript">(function(c,l,a,r,i,t,y){` +
+  `c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};` +
+  `t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;` +
+  `y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);` +
+  `})(window, document, "clarity", "script", "${CLARITY_ID}");</script>\n`;
+
+// Everything the analytics layer adds to <head>, in one value.
+export const ANALYTICS_TAGS = GA4_TAG + CLARITY_TAG;

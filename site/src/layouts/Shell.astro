@@ -15,7 +15,7 @@ import { CART_JS_URL, CATALOGUE_URL } from '../lib/assets.js';
 import { schemaFor, stripPasteResidue, normalizePhone, refreshOffers } from '../lib/schema.js';
 import { assertOffers } from '../lib/offercheck.js';
 import { skipLink } from '../lib/chrome.js';
-import { GA4_TAG } from '../lib/analytics.js';
+import { ANALYTICS_TAGS } from '../lib/analytics.js';
 import Header from '../components/Header.astro';
 import Offcanvas from '../components/Offcanvas.astro';
 import Footer from '../components/Footer.astro';
@@ -41,7 +41,7 @@ const head = normalizePhone(rewrite(refreshOffers(applySchemaPrice(applySeo(page
   (extraSchema ? '\n' + extraSchema + '\n' : '') +
   (needsRecaptcha && !page.head.includes('recaptcha/api.js')
     ? `\n<script src="${RECAPTCHA_SRC}" async defer></script>\n`
-    : '') + GA4_TAG;
+    : '') + ANALYTICS_TAGS;
 
 // Build gate: any route that renders a Product node proves its offers are
 // readable, or the build fails. Covers the category archives too, which inline
