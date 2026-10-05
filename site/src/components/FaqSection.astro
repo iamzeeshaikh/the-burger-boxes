@@ -1,0 +1,18 @@
+---
+// Visible FAQ block for pages that are not product pages (category archives,
+// hubs, guides, contact, about, the catalog). The same list feeds the page's
+// FAQPage JSON-LD via faqSchema(), so markup and page cannot drift apart.
+const { faqs, heading = 'Frequently Asked Questions' } = Astro.props;
+---
+{faqs?.length > 0 && (
+  <section class="tbb-faq rishi-container" aria-labelledby="tbb-faq-title">
+    <h2 id="tbb-faq-title">{heading}</h2>
+    {faqs.map(({ q, a }) => (
+      <div class="tbb-faq-item">
+        <h3>{q}</h3>
+        <p set:html={a} />
+      </div>
+    ))}
+  </section>
+)}
+

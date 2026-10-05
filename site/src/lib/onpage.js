@@ -1,0 +1,138 @@
+// On-page fixes from the 2026-10-06 SEO/AEO audit, applied to the captured
+// content at render time so pages.json stays the byte-identical capture.
+//
+// - Headings: the homepage carried eight <h1>s (the product slider's tile
+//   titles) and no heading naming the business; three product pages and
+//   /products/ carried a second <h1>; /contact-us/ had none.
+// - MOQ: six product pages still stated a 500-unit minimum in their spec tables
+//   or FAQ while the cart, the price line and every other page say 100.
+// - Category archives: an H1 of "Boxes By Material" and no copy at all above
+//   the grid; they get a keyword-led H1 and a short intro (src/data/faqs.json).
+// - FAQ: product pages with five questions, and one with none, get theirs
+//   extended inside the existing FAQ tab, so schemaFor() reads them the same
+//   way it reads the captured ones.
+import faqs from '../data/faqs.json' with { type: 'json' };
+
+const esc = (s) => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Keep the first <h1> in `html`; turn every later one into an <h2>. */
+function demoteExtraH1(html) {
+  let seen = false;
+  return html.replace(/<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/g, (m, attrs = '', inner) => {
+    if (!seen) { seen = true; return m; }
+    return `<h2${attrs}>${inner}</h2>`;
+  });
+}
+
+const HOME_H1 = `<div class="tbb-home-intro"><h1>Custom Burger Boxes, Printed Wholesale</h1>` +
+  `<p>Burger boxes and burger packaging made to your size, board and print, from $0.20 a box ` +
+  `with a 100-unit minimum. Free design, free shipping, production in 7–10 business days.</p></div>`;
+
+const MOQ_FIXES = {
+  // The captured article quoted a generic trade's numbers, not this printer's.
+  '/what-every-restaurant-owner-should-know-about-custom-burger-boxes/': [
+    [/Custom printing typically requires 500-1,000 unit minimums/, 'Our minimum order is 100 units, printed or plain'],
+    [/One-time fees for printing plates or digital setup \(\$100-300\)/, 'None here: there are no die or plate charges'],
+    [/Allow 2-3 weeks for custom printed orders/, 'Production is typically 7–10 business days after artwork approval; rush is available'],
+    [/<td>100-500<\/td>\s*<td>\$0\.25-0\.40<\/td>/, '<td>100-500</td>\n<td>From $0.20</td>'],
+    [/<td>500-1,000<\/td>\s*<td>\$0\.18-0\.30<\/td>/, '<td>500-1,000</td>\n<td>From $0.20, falling with volume</td>'],
+    [/<td>1,000-2,500<\/td>\s*<td>\$0\.12-0\.22<\/td>/, '<td>1,000-2,500</td>\n<td>Quoted per run</td>'],
+    [/<td>2,500-5,000<\/td>\s*<td>\$0\.10-0\.18<\/td>/, '<td>2,500-5,000</td>\n<td>Quoted per run</td>'],
+    [/<td>5,000-10,000<\/td>\s*<td>\$0\.08-0\.15<\/td>/, '<td>5,000-10,000</td>\n<td>Quoted per run</td>'],
+  ],
+  '/product/burger-parcel-boxes/': [[/(Minimum Order Quantity\)<\/strong><\/td>\s*<td>)500/, '$1100']],
+  '/product/cardboard-burger-boxes/': [[/(Minimum Order Quantity\)<\/strong><\/td>\s*<td>)500 units/, '$1100 units'],
+    [/for our Cardboard Burger Boxes is 500 units/, 'for our Cardboard Burger Boxes is 100 units']],
+  '/product/clamshell-burger-boxes/': [[/minimum order quantity is typically 500 units/, 'minimum order quantity is 100 units']],
+  '/product/personalised-burger-boxes/': [[/(Minimum Order Quantity<\/strong><\/td>\s*<td>)500/g, '$1100'],
+    [/(MOQ<\/strong><\/td>\s*<td>)500/g, '$1100']],
+  '/product/premium-burger-boxes/': [[/MOQ 500 units/g, 'MOQ 100 units']],
+  '/product/printed-burger-boxes/': [[/(MOQ \(Minimum Order Quantity\)<\/td>\s*<td>)500/, '$1100']],
+};
+
+/** Balanced-div end of a WooCommerce tab panel, or -1. */
+function panelEnd(html, name) {
+  const m = new RegExp(`<div class="woocommerce-Tabs-panel woocommerce-Tabs-panel--${name}[^"]*"[^>]*>`).exec(html);
+  if (!m) return -1;
+  const re = /<div\b[^>]*>|<\/div>/g;
+  re.lastIndex = m.index;
+  let depth = 0;
+  for (let t = re.exec(html); t; t = re.exec(html)) {
+    depth += t[0] === '</div>' ? -1 : 1;
+    if (depth === 0) return t.index;
+  }
+  return -1;
+}
+
+const qa = (list) => list.map(({ q, a }) => `<h3>${esc(q)}</h3>\n<p>${a}</p>`).join('\n');
+
+/** Extra questions, written into the product page's FAQ tab. */
+function extendProductFaq(html, route) {
+  const extra = faqs.products?.[route];
+  if (!extra?.length) return html;
+  const end = panelEnd(html, 'faqs_tab');
+  if (end !== -1) return html.slice(0, end) + '\n' + qa(extra) + '\n' + html.slice(end);
+
+  // No FAQ tab at all (paper-food-trays): add the tab and its panel beside the
+  // specifications tab, in the markup WooCommerce uses for the others.
+  const spec = panelEnd(html, 'specifications_tab');
+  if (spec === -1) throw new Error(`onpage: no FAQ or spec tab to extend on ${route}`);
+  const close = spec + '</div>'.length;
+  const panel = `\n<div class="woocommerce-Tabs-panel woocommerce-Tabs-panel--faqs_tab panel entry-content wc-tab" ` +
+    `id="tab-faqs_tab" role="tabpanel" aria-labelledby="tab-title-faqs_tab">\n${qa(extra)}\n</div>`;
+  let out = html.slice(0, close) + panel + html.slice(close);
+  out = out.replace(/(<li role="presentation" class="specifications_tab_tab"[\s\S]*?<\/li>)/,
+    `$1\n<li role="presentation" class="faqs_tab_tab" id="tab-title-faqs_tab">` +
+    `<a href="#tab-faqs_tab" role="tab" aria-controls="tab-faqs_tab">Faqs</a></li>`);
+  return out;
+}
+
+export function applyOnpage(html, route) {
+  let out = html;
+
+  if (route === '/') {
+    out = out.replace(/<div class="eael-product-title"><h1>([\s\S]*?)<\/h1><\/div>/g,
+      '<div class="eael-product-title"><h2>$1</h2></div>');
+    out = out.replace(/(<div data-elementor-type="wp-page" data-elementor-id="41"[^>]*>)/, `$1\n${HOME_H1}`);
+  } else if (route === '/contact-us/') {
+    out = out.replace(/<h2( class="elementor-heading-title[^"]*")>contact us<\/h2>/, '<h1$1>Contact Us</h1>');
+  } else {
+    out = demoteExtraH1(out);
+  }
+
+  for (const [re, to] of MOQ_FIXES[route] || []) {
+    if (!re.test(out)) throw new Error(`onpage: MOQ fix did not match on ${route}: ${re}`);
+    out = out.replace(re, to);
+  }
+
+  const cat = faqs.pages?.[route];
+  if (cat?.h1) {
+    out = out.replace(/<h1 class="category-title">[^<]*<\/h1>/,
+      `<h1 class="category-title">${esc(cat.h1)}</h1>` +
+      (cat.intro ? `<p class="tbb-cat-intro">${esc(cat.intro)}</p>` : ''));
+  }
+
+  if (route.startsWith('/product/')) out = extendProductFaq(out, route);
+  return out;
+}
+
+/** Authored FAQ list for a page that renders its own section, or null. */
+export function pageFaqs(route) {
+  return faqs.pages?.[route]?.faqs || faqs.guides?.[route] || null;
+}
+
+/** FAQPage JSON-LD for an authored FAQ list. */
+export function faqSchema(route, list) {
+  const plain = (s) => String(s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    '@id': 'https://theburgerboxes.com' + route + '#faq',
+    mainEntity: list.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: plain(q),
+      acceptedAnswer: { '@type': 'Answer', text: plain(a) },
+    })),
+  };
+}

@@ -13,6 +13,12 @@
 
 const SITE = 'https://theburgerboxes.com';
 
+// The two profiles the header links on every page.
+export const SAME_AS = [
+  'https://www.facebook.com/theburgerboxes/',
+  'https://www.linkedin.com/company/105122863/',
+];
+
 const text = (html) => String(html)
   .replace(/<[^>]+>/g, '')
   .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -138,8 +144,7 @@ export function faqPage(content, route) {
  *
  * Every value here is already published on the site -- the contact block prints
  * the address and phone, the footer the email, the header the logo. Nothing is
- * asserted that a visitor cannot read. There is no sameAs because the site links
- * to no social profiles; an invented one would be worse than none.
+ * asserted that a visitor cannot read. sameAs lists the two profiles the header links.
  *
  * It reuses the @id the captured node already claims, so the two describe one
  * entity rather than two.
@@ -157,6 +162,8 @@ export function organization() {
       'prices for restaurants, cafes, food trucks, takeaways and caterers.',
     email: 'info@theburgerboxes.com',
     telephone: '+1-503-461-4788',
+    // The header links both profiles on every page.
+    sameAs: SAME_AS,
     address: {
       '@type': 'PostalAddress',
       streetAddress: '409 N 7th Ave Unit #529',
@@ -175,10 +182,28 @@ export function organization() {
   };
 }
 
+/** The site itself, on the homepage; the search box is the theme's /?s= endpoint. */
+export function website() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': SITE + '/#website',
+    url: SITE + '/',
+    name: 'The Burger Boxes',
+    publisher: { '@id': SITE + '#Organization' },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: SITE + '/?s={search_term_string}' },
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
 /** Both blocks for one page, ready to drop into the head. */
 
 export function schemaFor(page) {
   const blocks = [organization(), breadcrumbList(page.content)];
+  if (page.route === '/') blocks.push(website());
   if (page.route.startsWith('/product/')) blocks.push(faqPage(page.content, page.route));
 
   return blocks.filter(Boolean).map((b) =>
@@ -281,7 +306,9 @@ export function stripPasteResidue(html) {
  * head, the body, the chrome and the search index, so there is nowhere left
  * for it to survive.
  */
-const OLD_TEL = /\+?1?[-\s]?\(?929\)?[-\s]?2141[-\s]?874\b|\+?1?[-\s]?\(?929\)?[-\s]?214[-\s]?1874\b|9292141874/g;
+// (503) 358-0443 is the number the site displayed before 2026-09-01; the
+// header and footer contact links still printed it while dialing the new one.
+const OLD_TEL = /\(?503\)?[-\s.]?358[-\s.]?0443\b|\+?1?-?5033580443\b|\+?1?[-\s]?\(?929\)?[-\s]?2141[-\s]?874\b|\+?1?[-\s]?\(?929\)?[-\s]?214[-\s]?1874\b|9292141874/g;
 const TEL_DISPLAY = '(503) 461-4788';
 const TEL_HREF = 'tel:+15034614788';
 

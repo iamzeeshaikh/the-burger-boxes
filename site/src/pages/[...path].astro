@@ -8,6 +8,8 @@ import { protectForms } from '../lib/protect.js';
 import { applyPricing, PRICE_TEXT } from '../lib/price.js';
 import { stripPasteResidue, normalizePhone } from '../lib/schema.js';
 import { assertPriceVisible } from '../lib/offercheck.js';
+import { applyOnpage, pageFaqs, faqSchema } from '../lib/onpage.js';
+import FaqSection from '../components/FaqSection.astro';
 
 // `_404` is served by src/pages/404.astro and `_search` by the /?s= endpoint,
 // so neither is built as a normal route.
@@ -23,7 +25,13 @@ export function getStaticPaths() {
     }));
 }
 
-const { page } = Astro.props;
+const { page: captured } = Astro.props;
+// Heading, MOQ and FAQ fixes from the 2026-10-06 audit -- see src/lib/onpage.js.
+// Applied before anything reads the content, so schemaFor() sees the extended
+// product FAQ tabs too.
+const page = { ...captured, content: applyOnpage(captured.content, captured.route) };
+const faqs = page.route.startsWith('/product/') ? null : pageFaqs(page.route);
+const schema = faqs ? [faqSchema(page.route, faqs)] : [];
 // The seven product-category archives shipped without any form; everything
 // else on the site already carries one.
 const showQuote = page.route.startsWith('/product-category/') &&
@@ -42,8 +50,9 @@ const content = normalizePhone(stripPasteResidue(applyPricing(guarded, page.rout
 // Center mismatch; fail the build rather than ship one.
 assertPriceVisible(page.head, content, page.route, PRICE_TEXT);
 ---
-<Shell page={page} needsRecaptcha={needsScript || showQuote}>
+<Shell page={page} schema={schema} needsRecaptcha={needsScript || showQuote}>
   <Fragment set:html={content} />
   {showGuides && <div class="rishi-container"><GuideList heading="Guides" intro="Longer answers to the questions that come up before a specification is settled." /></div>}
+  {faqs && <FaqSection faqs={faqs} />}
   {showQuote && <QuoteSection page={page} />}
 </Shell>

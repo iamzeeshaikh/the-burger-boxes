@@ -1,6 +1,6 @@
 ---
 title: "How a Custom Burger Box Order Works"
-description: "From first measurement to printed run: what information a quote needs, how artwork is handled, why unit price falls with quantity, and what to check before approving."
+description: "From first measurement to printed run: what a quote needs, how artwork is handled, why unit price falls with quantity, and what to check before approving."
 published: "2026-08-28"
 ---
 

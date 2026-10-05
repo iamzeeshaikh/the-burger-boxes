@@ -8,6 +8,10 @@ import PageBody from '../components/PageBody.astro';
 import { authoredPage } from '../lib/authored.js';
 import GuideList from '../components/GuideList.astro';
 import { PROD_ORIGIN } from '../lib/site.js';
+import FaqSection from '../components/FaqSection.astro';
+import { pageFaqs, faqSchema } from '../lib/onpage.js';
+
+const faqs = pageFaqs('/wholesale-burger-boxes/');
 
 const page = authoredPage({
   route: '/wholesale-burger-boxes/',
@@ -23,6 +27,7 @@ const schema = [{
     { '@type': 'ListItem', position: 2, name: 'Wholesale Burger Boxes', item: PROD_ORIGIN + '/wholesale-burger-boxes/' },
   ],
 }];
+if (faqs) schema.push(faqSchema('/wholesale-burger-boxes/', faqs));
 ---
 <Shell page={page} schema={schema}>
   <PageBody postId={9002} title="Wholesale Burger Boxes" crumb="Wholesale Burger Boxes" route="/wholesale-burger-boxes/">
@@ -117,9 +122,10 @@ const schema = [{
     <p>
       Send the size, the style and the quantity and we will come back with
       wholesale pricing and a production timeline. Use the
-      <a href="/contact-us/">wholesale quote form</a>, or call (503) 358-0443 and
+      <a href="/contact-us/">wholesale quote form</a>, or call (503) 461-4788 and
       talk it through.
     </p>
+    <FaqSection faqs={faqs} />
     <GuideList heading="Guides" intro="Longer answers to the questions that come up before a specification is settled." />
   </PageBody>
 </Shell>

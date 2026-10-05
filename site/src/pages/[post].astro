@@ -14,6 +14,8 @@ import PageBody from '../components/PageBody.astro';
 import { authoredPage } from '../lib/authored.js';
 import { PROD_ORIGIN } from '../lib/site.js';
 import GuideList from '../components/GuideList.astro';
+import FaqSection from '../components/FaqSection.astro';
+import { pageFaqs, faqSchema } from '../lib/onpage.js';
 
 const posts = import.meta.glob('../data/blog/*.md', { eager: true });
 
@@ -32,7 +34,10 @@ const slug = file.split('/').pop().replace(/\.md$/, '');
 const route = `/${slug}/`;
 const url = PROD_ORIGIN + route;
 
-const page = authoredPage({ route, title: `${title} - The Burger Boxes`, description });
+// Brand suffix only when the whole title still fits in ~60 characters.
+const fullTitle = `${title} | The Burger Boxes`;
+const page = authoredPage({ route, title: fullTitle.length <= 60 ? fullTitle : title, description });
+const faqs = pageFaqs(route);
 const { Content } = mod;
 
 const schema = [{
@@ -53,6 +58,7 @@ const schema = [{
     { '@type': 'ListItem', position: 2, name: title, item: url },
   ],
 }];
+if (faqs) schema.push(faqSchema(route, faqs));
 ---
 <Shell page={page} schema={schema}>
   <PageBody postId={9100} title={title} crumb={title} route={route}>
@@ -63,6 +69,7 @@ const schema = [{
       back with wholesale pricing and a production timeline — start on the
       <a href="/contact-us/">burger packaging quote form</a>.
     </p>
+    <FaqSection faqs={faqs} />
     <GuideList heading="More guides" exclude={slug} />
   </PageBody>
 </Shell>

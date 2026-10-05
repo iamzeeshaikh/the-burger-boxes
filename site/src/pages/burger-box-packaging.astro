@@ -9,10 +9,14 @@ import PageBody from '../components/PageBody.astro';
 import { authoredPage } from '../lib/authored.js';
 import GuideList from '../components/GuideList.astro';
 import { PROD_ORIGIN } from '../lib/site.js';
+import FaqSection from '../components/FaqSection.astro';
+import { pageFaqs, faqSchema } from '../lib/onpage.js';
+
+const faqs = pageFaqs('/burger-box-packaging/');
 
 const page = authoredPage({
   route: '/burger-box-packaging/',
-  title: 'Burger Box Packaging: Types, Materials & Sizes | The Burger Boxes',
+  title: 'Burger Box Packaging: Types, Board & Sizes | The Burger Boxes',
   description: 'How burger box packaging is specified: box styles, board materials, sizes, finishes and print. Wholesale prices from $0.20 a unit, minimum order 100.',
 });
 
@@ -24,6 +28,7 @@ const schema = [{
     { '@type': 'ListItem', position: 2, name: 'Burger Box Packaging', item: PROD_ORIGIN + '/burger-box-packaging/' },
   ],
 }];
+if (faqs) schema.push(faqSchema('/burger-box-packaging/', faqs));
 ---
 <Shell page={page} schema={schema}>
   <PageBody postId={9001} title="Burger Box Packaging" crumb="Burger Box Packaging" route="/burger-box-packaging/">
@@ -146,8 +151,9 @@ const schema = [{
     <p>
       If you would rather see the range first,
       <a href="/products/">every burger box and packaging line</a> is listed in one
-      place. To talk a specification through instead, call (503) 358-0443.
+      place. To talk a specification through instead, call (503) 461-4788.
     </p>
+    <FaqSection faqs={faqs} />
     <GuideList heading="Guides" intro="Longer answers to the questions that come up before a specification is settled." />
   </PageBody>
 </Shell>

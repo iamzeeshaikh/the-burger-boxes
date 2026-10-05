@@ -1,14 +1,12 @@
 {
   "/": {
-    "title": "Custom Burger Boxes Wholesale | The Burger Boxes",
-    "description": "Custom burger boxes at wholesale prices in any size or style. Kraft, cardboard and bagasse stock, gloss, matte or spot UV, free design and shipping."
+    "title": "Custom Burger Boxes, Printed Wholesale | The Burger Boxes",
+    "description": "Custom burger boxes and burger packaging printed to your size, from $0.20 a box with a 100-unit minimum. Kraft, cardboard or bagasse. Free design and shipping."
   },
-
   "/products/": {
     "title": "All Burger Boxes & Food Packaging | The Burger Boxes",
     "description": "Browse every burger box and food packaging line we print: clamshells, trays, sleeves, liners, cups and delivery bags. Wholesale pricing, custom sizes."
   },
-
   "/product-category/boxes-by-type/": {
     "title": "Burger Box Types Wholesale | The Burger Boxes",
     "description": "Sixteen burger box styles at wholesale prices: clamshell, takeaway, parcel, window, foldable, trays, liners, inserts and wraps. Custom sizes and printing."
@@ -37,7 +35,6 @@
     "title": "Seasonal & Holiday Burger Boxes | The Burger Boxes",
     "description": "Limited-run burger boxes for birthdays, Christmas, Halloween and Valentine's Day promotions. Custom artwork, wholesale prices and fast production."
   },
-
   "/product/cardboard-burger-boxes/": {
     "title": "Cardboard Burger Boxes Wholesale | The Burger Boxes",
     "description": "Custom cardboard burger boxes at wholesale prices, made to your size and style. Gloss, matte or spot UV coating, quality printing, free design and shipping."
@@ -87,8 +84,8 @@
     "description": "Premium burger boxes that keep burgers hot and presentable. Wholesale prices, custom sizes and styles, gloss, matte or spot UV finishes, free design service."
   },
   "/product/burger-and-chip-boxes/": {
-    "title": "Burger and Chip Boxes Wholesale | The Burger Boxes",
-    "description": "Combined burger and chip boxes at wholesale prices, sized for a burger and a side. Gloss, matte or spot UV coating, free design and free shipping."
+    "title": "Burger and Chips Boxes Wholesale | The Burger Boxes",
+    "description": "Burger and chips boxes with room for a burger and a side of fries, in kraft or printed board. From $0.20 a unit, minimum 100, free design and shipping."
   },
   "/product/burger-parcel-boxes/": {
     "title": "Burger Parcel Boxes Wholesale | The Burger Boxes",
@@ -98,18 +95,36 @@
     "title": "Custom Donut Boxes Wholesale | The Burger Boxes",
     "description": "Donut boxes at wholesale prices, from single servings to dozens. Fully custom printed, plain or branded, with local delivery options and fast turnaround."
   },
-
   "/about-us/": {
-    "description": "The Burger Boxes prints custom burger packaging at wholesale prices for restaurants, cafes, food trucks and takeaways. Free design, fast nationwide shipping."
+    "description": "The Burger Boxes prints custom burger packaging at wholesale prices for restaurants, cafes, food trucks and takeaways. Free design, fast nationwide shipping.",
+    "title": "About Us: Custom Burger Box Printers | The Burger Boxes"
   },
   "/contact-us/": {
-    "description": "Get a quote on custom burger boxes. Send us your size, quantity and artwork and we will come back with wholesale pricing and a production timeline."
+    "description": "Get a quote on custom burger boxes. Send us your size, quantity and artwork and we will come back with wholesale pricing and a production timeline.",
+    "title": "Contact Us for a Burger Box Quote | The Burger Boxes"
   },
-
   "/what-every-restaurant-owner-should-know-about-custom-burger-boxes/": {
-    "description": "What to weigh before ordering custom burger boxes: sizing, board choice, grease resistance, coatings, print methods and how order quantity moves the price."
+    "description": "What to weigh before ordering custom burger boxes: sizing, board choice, grease resistance, coatings, print methods and how order quantity moves the price.",
+    "title": "Custom Burger Boxes: A Restaurant Owner’s Guide"
   },
   "/why-pink-burger-boxes-are-perfect-for-social-media-driven-restaurants/": {
-    "description": "Why pink burger boxes photograph well and travel further on social feeds, and how to specify the color, finish and print so the box looks right on camera."
+    "description": "Why pink burger boxes photograph well and travel further on social feeds, and how to specify the color, finish and print so the box looks right on camera.",
+    "title": "Pink Burger Boxes for Social Media Restaurants"
+  },
+  "/product/custom-sleeve-packaging-for-food/": {
+    "title": "Custom Food Sleeve Packaging Wholesale | The Burger Boxes"
+  },
+  "/product/fried-chicken-boxes/": {
+    "title": "Fried Chicken Boxes Wholesale, Printed | The Burger Boxes"
+  },
+  "/product/halloween-burger-boxes/": {
+    "title": "Halloween Burger Boxes Wholesale | The Burger Boxes"
+  },
+  "/product/custom-meal-boxes/": {
+    "title": "Custom Meal Boxes Wholesale | The Burger Boxes"
+  },
+  "/product/snack-boxes/": {
+    "title": "Snack Boxes Wholesale, Custom Printed | The Burger Boxes",
+    "description": "Custom printed snack boxes at wholesale prices, with compartments for hot and cold food. From $0.20 a unit, minimum 100, free design and free shipping."
   }
 }
