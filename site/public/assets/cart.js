@@ -43,6 +43,13 @@
   // Wholesale minimum order quantity. Every path that can set a quantity --
   // an add-to-cart link, the cart's own quantity box -- clamps to it, so a
   // basket can never hold less than the run we actually print.
+  // Two ways to pay. Bank transfer is the default for printed work: the invoice
+  // goes out once the proof is approved and production starts when it clears.
+  var PAY_LABEL = { bacs: 'Bank transfer (invoice emailed)', cod: 'Cash on delivery' };
+  var PAY_TEXT = {
+    bacs: 'We email an invoice with bank details after your artwork proof is approved. Production starts when payment clears.',
+    cod: 'Pay the carrier in cash when the order is delivered.'
+  };
   var MOQ = 100;
 
   function add(id, qty) {
@@ -234,11 +241,17 @@
         reviewTable(ls) +
         '<div id="payment" class="woocommerce-checkout-payment">' +
           '<ul class="wc_payment_methods payment_methods methods">' +
+            '<li class="wc_payment_method payment_method_bacs">' +
+              '<input id="payment_method_bacs" type="radio" class="input-radio" ' +
+                'name="payment_method" value="bacs" checked="checked" />' +
+              '<label for="payment_method_bacs">Bank transfer (invoice emailed)</label>' +
+              '<div class="payment_box payment_method_bacs"><p>' + PAY_TEXT.bacs + '</p></div>' +
+            '</li>' +
             '<li class="wc_payment_method payment_method_cod">' +
               '<input id="payment_method_cod" type="radio" class="input-radio" ' +
-                'name="payment_method" value="cod" checked="checked" />' +
+                'name="payment_method" value="cod" />' +
               '<label for="payment_method_cod">Cash on delivery</label>' +
-              '<div class="payment_box payment_method_cod"><p>Pay with cash upon delivery.</p></div>' +
+              '<div class="payment_box payment_method_cod"><p>' + PAY_TEXT.cod + '</p></div>' +
             '</li>' +
           '</ul>' +
           '<div class="form-row place-order">' +
@@ -249,8 +262,19 @@
         '</div>' +
       '</div></div></form></div>';
 
-    document.getElementById('tbb-checkout-form')
-      .addEventListener('submit', placeOrder);
+    var checkoutForm = document.getElementById('tbb-checkout-form');
+    checkoutForm.addEventListener('submit', placeOrder);
+    // WooCommerce shows only the chosen gateway's description.
+    function showPaymentBox() {
+      Array.prototype.forEach.call(checkoutForm.querySelectorAll('.wc_payment_method'), function (li) {
+        var on = li.querySelector('input[name="payment_method"]').checked;
+        li.querySelector('.payment_box').style.display = on ? 'block' : 'none';
+      });
+    }
+    Array.prototype.forEach.call(checkoutForm.querySelectorAll('input[name="payment_method"]'), function (r) {
+      r.addEventListener('change', showPaymentBox);
+    });
+    showPaymentBox();
   }
 
   function placeOrder(event) {
@@ -285,7 +309,7 @@
                  url: l.product.url, price: l.product.price, qty: l.qty, total: l.total };
       }),
       total: subtotal(ls),
-      paymentMethod: 'cod',
+      paymentMethod: (form.querySelector('input[name="payment_method"]:checked') || {}).value === 'cod' ? 'cod' : 'bacs',
       billing: {},
     };
     Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (field) {
@@ -310,7 +334,7 @@
         }
         localStorage.setItem(ORDER_KEY, JSON.stringify({
           number: res.orderNumber, date: res.date, items: payload.items,
-          total: payload.total, billing: payload.billing,
+          total: payload.total, billing: payload.billing, payment: payload.paymentMethod,
         }));
         write({});
         location.assign('/checkout/order-received/');
@@ -350,9 +374,9 @@
         '<li class="woocommerce-order-overview__total total">Total: <strong>' +
           money(order.total) + '</strong></li>' +
         '<li class="woocommerce-order-overview__payment-method method">Payment method: <strong>' +
-          'Cash on delivery</strong></li>' +
+          PAY_LABEL[order.payment] + '</strong></li>' +
       '</ul>' +
-      '<p>Pay with cash upon delivery.</p>' +
+      '<p>' + PAY_TEXT[order.payment] + '</p>' +
       '<section class="woocommerce-order-details"><h2 class="woocommerce-order-details__title">Order details</h2>' +
         '<table class="woocommerce-table woocommerce-table--order-details shop_table order_details">' +
         '<thead><tr><th class="woocommerce-table__product-name product-name">Product</th>' +
@@ -366,7 +390,7 @@
         }).join('') +
         '</tbody><tfoot>' +
         '<tr><th scope="row">Subtotal:</th><td>' + money(order.total) + '</td></tr>' +
-        '<tr><th scope="row">Payment method:</th><td>Cash on delivery</td></tr>' +
+        '<tr><th scope="row">Payment method:</th><td>' + PAY_LABEL[order.payment] + '</td></tr>' +
         '<tr><th scope="row">Total:</th><td>' + money(order.total) + '</td></tr>' +
         '</tfoot></table></section>' +
       '<section class="woocommerce-customer-details">' +

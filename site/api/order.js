@@ -12,7 +12,12 @@ const LEAD_RECIPIENTS = ['shanimazhar82@gmail.com', 'dev@zeecustomboxes.com'];
 
 const STORE_NAME = 'The Burger Boxes';
 const STORE_ADDRESS = '409 N 7th Ave Unit #529 Phoenix, AZ 85013';
-const STORE_PHONE = '(503) 358-0443';
+const STORE_PHONE = '(503) 461-4788';
+
+const PAYMENT = {
+  bacs: { label: 'Bank transfer (invoice emailed)', note: 'We will email an invoice with bank details once your artwork proof is approved. Production starts when payment clears.' },
+  cod: { label: 'Cash on delivery', note: 'Pay the carrier in cash when the order is delivered.' },
+};
 
 const REQUIRED = [
   'billing_first_name', 'billing_last_name', 'billing_address_1', 'billing_city',
@@ -60,6 +65,7 @@ export default async function handler(req, res) {
   }
 
   const billing = body.billing || {};
+  const pay = PAYMENT[body.paymentMethod === 'cod' ? 'cod' : 'bacs'];
   const missing = REQUIRED.filter((k) => !String(billing[k] || '').trim());
   if (missing.length) {
     return res.status(400).json({
@@ -101,7 +107,7 @@ export default async function handler(req, res) {
 
   const orderHtml =
     `<h2>Order ${esc(orderNumber)}</h2>` +
-    `<p>${esc(date)} &middot; Payment method: <strong>Cash on delivery</strong></p>` +
+    `<p>${esc(date)} &middot; Payment method: <strong>${pay.label}</strong></p>` +
     `<table cellpadding="6" cellspacing="0" border="0">${rows}` +
     `<tr><td align="right"><strong>Subtotal</strong></td><td align="right">${money(total)}</td></tr>` +
     `<tr><td align="right"><strong>Total</strong></td><td align="right">${money(total)}</td></tr>` +
@@ -109,7 +115,7 @@ export default async function handler(req, res) {
     `<table cellpadding="6" cellspacing="0" border="0">${details}</table>`;
 
   const text = [
-    `Order ${orderNumber}`, date, 'Payment method: Cash on delivery', '',
+    `Order ${orderNumber}`, date, `Payment method: ${pay.label}`, '',
     ...items.map((i) => `${i.name} x ${i.qty} — ${money(i.total)}`),
     '', `Total: ${money(total)}`, '', 'Billing details',
     ...Object.entries(LABELS)
@@ -130,7 +136,7 @@ export default async function handler(req, res) {
       from,
       to: LEAD_RECIPIENTS,
       replyTo: billing.billing_email,
-      subject: `[${STORE_NAME}] New order ${orderNumber} — ${money(total)} (Cash on delivery)`,
+      subject: `[${STORE_NAME}] New order ${orderNumber} — ${money(total)} (${pay.label})`,
       text,
       html: orderHtml,
     });
@@ -149,9 +155,9 @@ export default async function handler(req, res) {
       to: billing.billing_email,
       subject: `Your ${STORE_NAME} order ${orderNumber}`,
       text: `Thank you. Your order has been received.\n\n${text}\n\n` +
-        `Pay with cash upon delivery.\n\n${STORE_NAME}\n${STORE_ADDRESS}\n${STORE_PHONE}`,
+        `${pay.note}\n\n${STORE_NAME}\n${STORE_ADDRESS}\n${STORE_PHONE}`,
       html: `<p>Thank you. Your order has been received.</p>${orderHtml}` +
-        `<p>Pay with cash upon delivery.</p>` +
+        `<p>${esc(pay.note)}</p>` +
         `<p>${STORE_NAME}<br>${STORE_ADDRESS}<br>${STORE_PHONE}</p>`,
     });
   } catch (err) {

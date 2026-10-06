@@ -9,6 +9,7 @@
 // into it would shift every one of those indexes.
 import { region } from '../lib/chrome.js';
 import { normalizePhone } from '../lib/schema.js';
+import { toWebp } from '../lib/perf.js';
 
 const { page } = Astro.props;
 
@@ -16,6 +17,7 @@ const { page } = Astro.props;
 const ADDED = [
   ['/burger-box-packaging/', 'Burger Box Packaging'],
   ['/wholesale-burger-boxes/', 'Wholesale Burger Boxes'],
+  ['/shipping-delivery/', 'Shipping & Delivery'],
 ];
 
 // The new links follow the last item of the "Box Categories" list. Matched by
@@ -27,7 +29,7 @@ const LAST = /<li id="menu-item-716"[\s\S]*?<\/li>/;
 const extra = ADDED.map(([href, label], i) =>
   `\n<li id="menu-item-tbb-${i + 1}" class="menu-item menu-item-type-post_type ` +
   `menu-item-object-page menu-item-tbb-${i + 1}">` +
-  `<a href="https://theburgerboxes.com${href}">${label}</a></li>`).join('');
+  `<a href="https://theburgerboxes.com${href}">${label.replace('&', '&amp;')}</a></li>`).join('');
 
 const original = normalizePhone(region('footer', page));
 const footer = original.replace(LAST, (m) => m + extra);
@@ -37,4 +39,4 @@ if (footer === original) {
   throw new Error(`Footer links not injected on ${page.route}: the anchor menu item was not found.`);
 }
 ---
-<Fragment set:html={footer} />
+<Fragment set:html={toWebp(footer)} />

@@ -39,6 +39,7 @@ export const GET: APIRoute = () => {
     `- [Burger box packaging](${SITE}/burger-box-packaging/): styles, board materials, sizes and finishes`,
     `- [Wholesale burger boxes](${SITE}/wholesale-burger-boxes/): pricing, minimums and what a quote needs`,
     `- [All products](${SITE}/products/)`,
+    `- [Shipping and delivery](${SITE}/shipping-delivery/): free shipping, production and transit times, payment`,
     '',
     '## Categories',
     ...CATEGORIES.map(([p, d]) => `- [${d}](${SITE}${p})`),

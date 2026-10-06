@@ -1,0 +1,123 @@
+---
+// Shipping and delivery. The site had a returns policy, terms and a privacy
+// policy, but nowhere stated how an order travels: who ships it, how long
+// production takes, what it costs, or how payment is taken. Merchant Center
+// reads that absence as a business-model gap. The figures here are the ones
+// the product pages, the FAQ and the Merchant shipping settings already use.
+import Shell from '../layouts/Shell.astro';
+import PageBody from '../components/PageBody.astro';
+import { authoredPage } from '../lib/authored.js';
+import { PROD_ORIGIN } from '../lib/site.js';
+import FaqSection from '../components/FaqSection.astro';
+import { pageFaqs, faqSchema } from '../lib/onpage.js';
+
+const ROUTE = '/shipping-delivery/';
+const faqs = pageFaqs(ROUTE);
+
+const page = authoredPage({
+  route: ROUTE,
+  title: 'Shipping & Delivery Policy | The Burger Boxes',
+  description: 'How a Burger Boxes order ships: free delivery to the US, UK, Canada and Australia, 7–10 business days production, 3–5 days FedEx transit, tracking and payment.',
+});
+
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: PROD_ORIGIN + '/' },
+    { '@type': 'ListItem', position: 2, name: 'Shipping & Delivery', item: PROD_ORIGIN + ROUTE },
+  ],
+}];
+if (faqs) schema.push(faqSchema(ROUTE, faqs));
+---
+<Shell page={page} schema={schema}>
+  <PageBody postId={9003} title="Shipping & Delivery" crumb="Shipping & Delivery" route={ROUTE}>
+    <p>
+      Every order is printed to your specification and then shipped by courier.
+      This page sets out what that costs, how long each stage takes and how you
+      pay, so there are no surprises between placing the order and opening the
+      cartons. It applies to orders placed on this site and to quotes agreed by
+      email or phone.
+    </p>
+
+    <h2>Where we ship and what it costs</h2>
+    <table>
+      <thead><tr><th>Destination</th><th>Shipping charge</th><th>Carrier</th><th>Transit time</th></tr></thead>
+      <tbody>
+        <tr><td>United States</td><td>Free</td><td>FedEx</td><td>3–5 business days</td></tr>
+        <tr><td>United Kingdom</td><td>Free</td><td>FedEx</td><td>3–5 business days</td></tr>
+        <tr><td>Canada</td><td>Free</td><td>FedEx</td><td>3–5 business days</td></tr>
+        <tr><td>Australia</td><td>Free</td><td>FedEx</td><td>3–5 business days</td></tr>
+        <tr><td>Other countries</td><td>Quoted with the order</td><td>FedEx or DHL</td><td>5–8 business days</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Shipping is free on every order to the four countries above, whatever the
+      quantity. For other destinations the carrier charge is shown on your quote
+      before you confirm. Import duties or taxes charged by the destination
+      country are not included and are collected by the carrier on delivery.
+    </p>
+
+    <h2>Production time</h2>
+    <p>
+      Production starts once your artwork proof is approved and, for bank-transfer
+      orders, once payment has cleared. A standard run takes <strong>7–10 business
+      days</strong> to print, cut, glue and pack. Large quantities, specialty
+      finishes such as foil or embossing, and orders with several sizes can take
+      longer; the quote states the production time for your run. Rush production
+      is available on request and is confirmed before the order is accepted.
+    </p>
+    <p>
+      Allowing for production and transit, a typical order to a US address arrives
+      <strong>10–15 business days</strong> after proof approval.
+    </p>
+
+    <h2>How payment works</h2>
+    <ul>
+      <li><strong>Bank transfer.</strong> The default for printed work. After you
+        approve the proof we email an invoice with our bank details; production
+        starts when the payment clears.</li>
+      <li><strong>Cash on delivery.</strong> Available on orders placed through
+        the site. You pay the carrier in cash when the cartons are delivered.</li>
+    </ul>
+    <p>
+      Prices on the product pages are starting prices per unit at the 100-unit
+      minimum. The unit price falls as the quantity rises, and the quote you
+      approve is the price you pay. There are no die or plate charges and no
+      charge for design work or proofs.
+    </p>
+
+    <h2>Tracking and delivery</h2>
+    <p>
+      When the order leaves our facility you receive an email with the carrier
+      tracking number. Cartons are shipped flat in corrugated master cases, with
+      the number of cases stated on the shipping notice. Someone should be
+      available to receive the delivery; the carrier will attempt redelivery or
+      hold the shipment at a depot if nobody is present.
+    </p>
+
+    <h2>Damaged or short deliveries</h2>
+    <p>
+      Check the cases when they arrive and note any damage with the driver. If
+      cartons are damaged in transit, or the count is short, email
+      info@theburgerboxes.com within 5 days of delivery with your order number
+      and photographs and we will reprint or replace the affected quantity at no
+      charge. Returns for other reasons follow the
+      <a href="/refund_returns/">returns and refund policy</a>.
+    </p>
+
+    <h2>Changing the delivery address</h2>
+    <p>
+      Address changes are free until the order ships. After dispatch, a
+      redirection is subject to the carrier's charge, which we pass on at cost.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about a shipment: (503) 461-4788, info@theburgerboxes.com, or the
+      contact form. Our address is 409 N 7th Ave Unit #529, Phoenix, AZ 85013.
+    </p>
+
+    <FaqSection faqs={faqs} />
+  </PageBody>
+</Shell>

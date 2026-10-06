@@ -541,6 +541,50 @@
      "a": "As many as you need. List each product with its size, material, quantity and artwork notes, and we price them together. Combining items in one request makes it easier to match colors and plan a single delivery. Each item needs at least 100 units, and the quote shows each line separately so you can drop or adjust any of them."
     }
    ]
+  },
+  "/shipping-delivery/": {
+   "faqs": [
+    {
+     "q": "Is shipping really free on wholesale burger box orders?",
+     "a": "Yes. Orders delivered to the United States, United Kingdom, Canada and Australia ship free by FedEx, from the 100-unit minimum up to full pallet quantities. Other destinations are quoted at the carrier rate before you confirm, so the shipping cost is always on the quote you approve."
+    },
+    {
+     "q": "How long does a custom burger box order take to arrive?",
+     "a": "Allow 7 to 10 business days of production after proof approval, then 3 to 5 business days in transit, so most US orders arrive 10 to 15 business days after the proof is signed off. Foil, embossing and multi-size runs can add a few days, and the quote states the production time for your run."
+    },
+    {
+     "q": "Can I get burger boxes faster than the standard production time?",
+     "a": "Rush production is available on request. Tell us the date you need the cartons in hand and we will confirm whether the run can be brought forward before you place the order. Rush slots depend on the press schedule, so ask as early as possible."
+    },
+    {
+     "q": "How do I pay for a bank transfer order?",
+     "a": "After you approve the proof we email an invoice with our bank details. Production starts as soon as the payment clears, and the tracking number follows when the order ships. The invoice amount matches the quote you approved, with no fees added."
+    },
+    {
+     "q": "Does cash on delivery mean I pay the courier?",
+     "a": "Yes. On cash-on-delivery orders placed through the site, you pay the FedEx driver in cash for the invoice amount when the cartons are delivered. Make sure someone authorized to pay is available at the delivery address."
+    },
+    {
+     "q": "Will I get a tracking number for my shipment?",
+     "a": "Yes. When the order leaves the facility you receive an email with the carrier tracking number and the number of master cases in the shipment. You can follow the delivery on the carrier site from that point."
+    },
+    {
+     "q": "How are burger boxes packed for shipping?",
+     "a": "Cartons ship flat, bundled in stacks and packed in corrugated master cases that protect the print and the score lines. Flat packing keeps freight low and the boxes fold up in seconds when you need them. Pre-glued styles such as clamshells also ship flat."
+    },
+    {
+     "q": "What happens if the boxes arrive damaged?",
+     "a": "Note any damage with the driver, then email info@theburgerboxes.com within 5 days of delivery with your order number and photos. We reprint or replace the affected quantity at no charge. Keep the damaged cases until the claim is settled in case the carrier needs to inspect them."
+    },
+    {
+     "q": "Do you charge duties or taxes on international orders?",
+     "a": "No. Import duties or taxes applied by the destination country are not part of our price. They are assessed and collected by the carrier on delivery according to the rules of that country, so check your local thresholds before ordering."
+    },
+    {
+     "q": "Can I change the delivery address after ordering?",
+     "a": "Yes, free of charge until the order ships. After dispatch the carrier charges a redirection fee, which we pass on at cost. Email the new address with your order number as soon as you know it to avoid that fee."
+    }
+   ]
   }
  },
  "guides": {

@@ -4,11 +4,12 @@
 // Emitted from one constant because the site has two renderers -- Shell.astro
 // and the plain-JS twin in shell.js -- and scripts/audit-shell.mjs asserts they
 // produce byte-identical documents.
+import { analyticsLoader } from './perf.js';
+
 export const GA4_ID = 'G-49QLK3ZNLR';
 
 export const GA4_TAG =
-  `\n<!-- Google tag (gtag.js) - GA4 -->\n` +
-  `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script>\n` +
+  `\n<!-- Google tag (gtag.js) - GA4; the library itself loads through src/lib/perf.js -->\n` +
   `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}` +
   `gtag('js',new Date());gtag('config','${GA4_ID}');</script>\n` +
   // Conversion events (whatsapp_click, phone_call, email_click, lead_form_submit).
@@ -25,13 +26,9 @@ export const GA4_TAG =
 // constant as GA4 so both renderers stay byte-identical.
 export const CLARITY_ID = 'yk7d21q01g';
 
-export const CLARITY_TAG =
-  `<!-- Microsoft Clarity -->\n` +
-  `<script type="text/javascript">(function(c,l,a,r,i,t,y){` +
-  `c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};` +
-  `t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;` +
-  `y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);` +
-  `})(window, document, "clarity", "script", "${CLARITY_ID}");</script>\n`;
+// Clarity is loaded by the same deferred loader as gtag.js (src/lib/perf.js).
+export const CLARITY_TAG = `<!-- Microsoft Clarity: loaded deferred, see src/lib/perf.js -->\n`;
 
-// Everything the analytics layer adds to <head>, in one value.
-export const ANALYTICS_TAGS = GA4_TAG + CLARITY_TAG;
+// Everything the analytics layer adds to <head>, in one value. Both renderers
+// print DEFER_RUNTIME at the top of the head, before any loader.
+export const ANALYTICS_TAGS = GA4_TAG + CLARITY_TAG + analyticsLoader(GA4_ID, CLARITY_ID);

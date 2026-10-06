@@ -2,7 +2,8 @@
 // WooCommerce's checkout page. On the WordPress site this URL 302'd to /cart/
 // whenever the cart was empty -- which, with add-to-cart returning 410 Gone,
 // was always. Now that the cart works client-side it renders the checkout,
-// with Cash on delivery, the one gateway the store has enabled.
+// with two ways to pay: bank transfer against an emailed invoice (the default
+// for printed work) and cash on delivery.
 import Shell from '../layouts/Shell.astro';
 import PageBody from '../components/PageBody.astro';
 import { cartFlowPage } from '../lib/cartpages.js';

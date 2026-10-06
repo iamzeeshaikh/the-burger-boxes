@@ -9,13 +9,13 @@
 // byte-identical to what WordPress served.
 import { rewrite } from '../lib/site.js';
 import { applySeo } from '../lib/seo.js';
-import { RECAPTCHA_SRC } from '../lib/protect.js';
 import { applySchemaPrice } from '../lib/price.js';
 import { CART_JS_URL, CATALOGUE_URL } from '../lib/assets.js';
 import { schemaFor, stripPasteResidue, normalizePhone, refreshOffers, SAME_AS } from '../lib/schema.js';
 import { assertOffers } from '../lib/offercheck.js';
 import { skipLink } from '../lib/chrome.js';
 import { ANALYTICS_TAGS } from '../lib/analytics.js';
+import { stripEagerScripts, deferJoinchat, paintHeroFirst, toWebp, RECAPTCHA_LOADER, NOW_FLAG, DEFER_RUNTIME } from '../lib/perf.js';
 import Header from '../components/Header.astro';
 import Offcanvas from '../components/Offcanvas.astro';
 import Footer from '../components/Footer.astro';
@@ -39,12 +39,17 @@ const extraSchema = [
 // is left byte-for-byte alone.
 // The captured Organization node shares organization()'s @id but carries an
 // empty sameAs; give both the same two profiles so they cannot disagree.
-const head = normalizePhone(rewrite(refreshOffers(applySchemaPrice(applySeo(page.head, page.route)))))
+// Third-party scripts load deferred (src/lib/perf.js): the captured Ads gtag.js
+// and reCAPTCHA api.js tags are dropped here and loaded by the runtime instead.
+// Conversion pages load analytics at once so the Ads event is not lost.
+const NOW = page.route === '/thank-you/' || page.route === '/checkout/order-received/';
+// Elementor enqueues reCAPTCHA's api.js in the footer, not the head.
+const hasRecaptcha = needsRecaptcha || page.head.includes('recaptcha/api.js') || page.bodyTail.includes('recaptcha/api.js');
+const head = (NOW ? NOW_FLAG : '') + DEFER_RUNTIME + stripEagerScripts(normalizePhone(rewrite(refreshOffers(applySchemaPrice(applySeo(page.head, page.route))))))
   .replace(/"sameAs":\[\]/g, `"sameAs":${JSON.stringify(SAME_AS)}`) +
   (extraSchema ? '\n' + extraSchema + '\n' : '') +
-  (needsRecaptcha && !page.head.includes('recaptcha/api.js')
-    ? `\n<script src="${RECAPTCHA_SRC}" async defer></script>\n`
-    : '') + ANALYTICS_TAGS;
+  (hasRecaptcha ? '\n' + RECAPTCHA_LOADER : '') +
+  ANALYTICS_TAGS;
 
 // Build gate: any route that renders a Product node proves its offers are
 // readable, or the build fails. Covers the category archives too, which inline
@@ -58,7 +63,7 @@ const SEP_FOOTER = '\n\t\t\t\t\t\t';
 const CLOSE_MAIN = '\n\t\t\t\t</div><!-- #page -->';
 // The WhatsApp widget sits between the late stylesheets and the vendor scripts
 // WordPress prints after the page wrapper, so bodyTail is split around it.
-const [tailBefore, tailAfter = ''] = normalizePhone(stripPasteResidue(rewrite(page.bodyTail))).split('<!--JOINCHAT-->');
+const [tailBefore, tailAfter = ''] = deferJoinchat(toWebp(stripEagerScripts(normalizePhone(stripPasteResidue(rewrite(page.bodyTail)))))).split('<!--JOINCHAT-->');
 ---
 <!DOCTYPE html>
 <html lang="en-US"><head><Fragment set:html={head} /></head>
@@ -67,6 +72,43 @@ const [tailBefore, tailAfter = ''] = normalizePhone(stripPasteResidue(rewrite(pa
 </html>
 
 <style is:global>
+
+  /* ---- design pass 2026-10-06 (see src/lib/onpage.js) ---- */
+  /* homepage category tiles: six in a five-column grid left an orphan */
+  .elementor-widget-wc-categories ul.products.columns-5 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .elementor-widget-wc-categories ul.products li.product-category img { aspect-ratio: 1; object-fit: cover; }
+  /* homepage product grid: cap + catalog link */
+  .home .eael-product-grid ul.products li.product:nth-child(n+25) { display: none !important; }
+  .tbb-view-all { text-align: center; margin: 8px 0 28px; }
+  .tbb-view-all .button { display: inline-block; background: #17191a; color: #fff; padding: 14px 28px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .tbb-view-all .button:hover { background: #333; color: #fff; }
+  /* product copy: no justified text on narrow screens */
+  .single-product .elementor-widget-text-editor, .single-product .elementor-element-15735fb4,
+  .woocommerce-Tabs-panel, .entry-content { text-align: left !important; }
+  /* quote-form file input */
+  .elementor-field-type-upload input[type="file"] { width: 100%; padding: 10px 12px; border: 1px solid #d9d9d9; border-radius: 6px; background: #fff; font-size: 14px; }
+  /* category archives: the sort control is a WooCommerce query form a static site cannot answer */
+  .woocommerce-ordering { display: none !important; }
+  .woocommerce-result-count { margin-bottom: 18px; }
+  @media (max-width: 680px) {
+    .elementor-widget-wc-categories ul.products.columns-5 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+    .elementor-widget-wc-categories ul.products li.product-category h2 { font-size: 15px; }
+    /* two tiles per row on phones: homepage grid and the category archives */
+    .eael-product-grid ul.products, .archive ul.products.columns-4 {
+      display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important;
+    }
+    .eael-product-grid ul.products li.product, .archive ul.products.columns-4 li.product {
+      width: auto !important; margin: 0 !important; float: none !important; padding: 0 !important;
+    }
+    .eael-product-grid ul.products li.product .eael-product-title h2,
+    .archive ul.products li.product .woocommerce-loop-product__title { font-size: 15px !important; line-height: 1.3 !important; }
+    .eael-product-grid ul.products li.product .button, .archive ul.products li.product .button { font-size: 13px !important; padding: 10px 12px !important; }
+    /* trust strip: three per row instead of a 2,000px stack */
+    .elementor-element-577e9f2 .e-con-inner { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px 6px !important; }
+    .elementor-element-577e9f2 .e-con-inner > .e-con { width: auto !important; max-width: none !important; margin: 0 !important; padding: 10px 4px !important; }
+    .elementor-element-577e9f2 .elementor-icon-wrapper svg, .elementor-element-577e9f2 .elementor-icon svg { width: 34px !important; height: 34px !important; }
+    .elementor-element-577e9f2 h6 { font-size: 13px !important; line-height: 1.3 !important; }
+  }
   /* FAQ blocks, category intros, homepage H1 band -- see src/lib/onpage.js */
   .tbb-faq { margin: 40px auto 48px; max-width: 900px; }
   .tbb-faq > h2 { font-size: 28px; line-height: 1.25; margin: 0 0 18px; }

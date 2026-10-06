@@ -88,8 +88,38 @@ function extendProductFaq(html, route) {
   return out;
 }
 
+// Homepage product grid: 69 tiles in one column made the mobile page 43,000px
+// tall. The first GRID_VISIBLE stay, the rest are hidden by CSS and reached
+// through the catalog link appended after the grid.
+export const GRID_VISIBLE = 24;
+
+const PFT_IMAGE = '/wp-content/uploads/2025/11/11-8-300x300.jpg';
+
+function homepageGrid(html) {
+  const at = html.indexOf('eael-post-appender');
+  if (at === -1) return html;
+  const end = html.indexOf('</ul>', at);
+  const tiles = (html.slice(at, end).match(/<li class="product /g) || []).length;
+  if (tiles <= GRID_VISIBLE) return html;
+  const close = end + '</ul>'.length;
+  return html.slice(0, close) +
+    `<p class="tbb-view-all"><a class="button" href="/products/">View all ${tiles} products</a></p>` +
+    html.slice(close);
+}
+
 export function applyOnpage(html, route) {
   let out = html;
+
+  // The "Secure Payment Methods" card strip (Visa, MasterCard, AmEx, PayPal) on
+  // every product page advertised gateways the checkout does not offer.
+  out = out.replace(/<div class="elementor-element [^"]*elementor-widget-image"[^>]*>\s*<div class="elementor-widget-container">\s*<img[^>]*Secure-Payment-Methods[^>]*>\s*<\/div>\s*<\/div>/g, '');
+
+  // The "Complementary Food Packaging" category tile shipped WooCommerce's
+  // grey placeholder; it gets the paper food trays photo from that category.
+  out = out.replace(/src="\/wp-content\/uploads\/woocommerce-placeholder\.png" alt="Complementary Food Packaging"/g,
+    `src="${PFT_IMAGE}" alt="Complementary Food Packaging"`);
+
+  if (route === '/') out = homepageGrid(out);
 
   if (route === '/') {
     out = out.replace(/<div class="eael-product-title"><h1>([\s\S]*?)<\/h1><\/div>/g,

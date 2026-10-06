@@ -12,6 +12,7 @@
 // -- inserting a tag into chrome.json would shift every one of those indexes.
 import { region } from '../lib/chrome.js';
 import { normalizePhone } from '../lib/schema.js';
+import { toWebp } from '../lib/perf.js';
 
 const { page } = Astro.props;
 
@@ -40,7 +41,7 @@ const header = normalizePhone(region('header', page))
   .replace('<div id="rishi-header-trigger" class="rishi-header-trigger">',
     mobileCta + '<div id="rishi-header-trigger" class="rishi-header-trigger">');
 ---
-<Fragment set:html={header} />
+<Fragment set:html={toWebp(header)} />
 
 <style is:global>
   .tbb-mobile-cta { display: none; }
