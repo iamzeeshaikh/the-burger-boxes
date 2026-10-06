@@ -143,7 +143,14 @@ export function applyOnpage(html, route) {
       (cat.intro ? `<p class="tbb-cat-intro">${esc(cat.intro)}</p>` : ''));
   }
 
-  if (route.startsWith('/product/')) out = extendProductFaq(out, route);
+  if (route.startsWith('/product/')) {
+    out = extendProductFaq(out, route);
+    // The main gallery image is the page's largest element and WordPress
+    // marked it loading="lazy"; the browser then waits for layout before it
+    // even requests it (LCP 8.7s on mobile).
+    out = out.replace(/<img loading="lazy"([^>]*class="[^"]*\bwp-post-image\b[^"]*"[^>]*)>/,
+      '<img loading="eager" fetchpriority="high"$1>');
+  }
   return out;
 }
 
