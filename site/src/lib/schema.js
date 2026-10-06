@@ -247,6 +247,39 @@ export const PRICE_VALID_UNTIL = (() => {
 
 const ITEM_CONDITION = 'https://schema.org/NewCondition';
 
+/** Build date, for Offer.validFrom. */
+const VALID_FROM = BUILD_TIME.toISOString().replace(/\.\d+Z$/, '+00:00');
+
+// The three optional Merchant-listing fields the Rich Results test flags.
+// Values mirror the Merchant Center settings and /shipping-delivery/: free
+// shipping to four countries, 7-10 business days handling, 3-5 in transit,
+// and the 10-day by-mail return policy the account declares.
+const COUNTRIES = ['US', 'GB', 'CA', 'AU'];
+const OFFER_EXTRAS = {
+  validFrom: VALID_FROM,
+  shippingDetails: {
+    '@type': 'OfferShippingDetails',
+    shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'USD' },
+    shippingDestination: COUNTRIES.map((c) => ({ '@type': 'DefinedRegion', addressCountry: c })),
+    deliveryTime: {
+      '@type': 'ShippingDeliveryTime',
+      handlingTime: { '@type': 'QuantitativeValue', minValue: 7, maxValue: 10, unitCode: 'DAY' },
+      transitTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 5, unitCode: 'DAY' },
+    },
+  },
+  hasMerchantReturnPolicy: {
+    '@type': 'MerchantReturnPolicy',
+    applicableCountry: COUNTRIES,
+    returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+    merchantReturnDays: 10,
+    returnMethod: 'https://schema.org/ReturnByMail',
+    returnFees: 'https://schema.org/FreeReturn',
+    refundType: 'https://schema.org/FullRefund',
+    merchantReturnLink: SITE + '/refund_returns/',
+  },
+};
+const OFFER_EXTRAS_JSON = JSON.stringify(OFFER_EXTRAS).slice(1, -1);
+
 /**
  * Refresh every Offer in a captured head.
  *
@@ -267,8 +300,11 @@ export function refreshOffers(head) {
     // Re-applied below, so a head that already carries one cannot end up with
     // two. Nothing in the capture has one today.
     .replace(/,"itemCondition":"[^"]*"/g, '')
+    .replace(/,"validFrom":"[^"]*"/g, '')
+    .replace(/,"shippingDetails":\{.*?\}\]\}\}/g, '')
+    .replace(/,"hasMerchantReturnPolicy":\{[^{}]*\}/g, '')
     .replace(/"priceValidUntil":"[^"]*"/g,
-      `"priceValidUntil":"${PRICE_VALID_UNTIL}","itemCondition":"${ITEM_CONDITION}"`);
+      `"priceValidUntil":"${PRICE_VALID_UNTIL}","itemCondition":"${ITEM_CONDITION}",${OFFER_EXTRAS_JSON}`);
 }
 
 /**

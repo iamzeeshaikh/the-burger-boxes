@@ -42,8 +42,9 @@ export const analyticsLoader = (ga4Id, clarityId) =>
 // widgets (category quote form, guarded policy forms) are rendered from the
 // onload callback because `render=explicit` turns auto-render off.
 export const RECAPTCHA_LOADER =
-  `<script>(function(){var w=window,d=document,loaded=false;` +
+  `<script>(function(){var w=window,d=document,loaded=false;w.__tbbLoadRc=function(){load()};` +
   `function load(){if(loaded)return;loaded=true;var s=d.createElement('script');` +
+  `w.__tbbLoadRc=load;` +
   `s.src='https://www.google.com/recaptcha/api.js?onload=__tbbRcReady&render=explicit';s.async=true;s.defer=true;d.head.appendChild(s)}` +
   `w.__tbbRcReady=function(){d.querySelectorAll('.g-recaptcha').forEach(function(el){if(el.querySelector('iframe')||el.getAttribute('data-rendered'))return;` +
   `el.setAttribute('data-rendered','1');try{grecaptcha.render(el,{sitekey:el.getAttribute('data-sitekey'),theme:el.getAttribute('data-theme')||'light',size:el.getAttribute('data-size')||'normal'})}catch(e){}})};` +

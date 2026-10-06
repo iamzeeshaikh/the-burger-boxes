@@ -13,6 +13,7 @@
 import { region } from '../lib/chrome.js';
 import { normalizePhone } from '../lib/schema.js';
 import { toWebp } from '../lib/perf.js';
+import { menuThumbs } from '../lib/menuthumbs.js';
 
 const { page } = Astro.props;
 
@@ -41,7 +42,7 @@ const header = normalizePhone(region('header', page))
   .replace('<div id="rishi-header-trigger" class="rishi-header-trigger">',
     mobileCta + '<div id="rishi-header-trigger" class="rishi-header-trigger">');
 ---
-<Fragment set:html={toWebp(header)} />
+<Fragment set:html={menuThumbs(toWebp(header))} />
 
 <style is:global>
   .tbb-mobile-cta { display: none; }

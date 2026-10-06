@@ -1,42 +1,80 @@
 ---
-// The captured footer, plus links to the two pages we added after the
-// migration. Without them those pages are orphans -- nothing on the site points
-// at a page that only exists in the sitemap, and a page nothing links to does
-// not accumulate any of the site's own authority.
-//
-// Injected into the *rendered* footer rather than chrome.json, because
-// `chromeDiff` addresses that shared markup by token index and inserting a tag
-// into it would shift every one of those indexes.
-import { region } from '../lib/chrome.js';
-import { normalizePhone } from '../lib/schema.js';
+// The site footer, rebuilt 2026-10-06. The captured Rishi footer was three
+// unstyled lists; this one carries the brand, contact, the full category list,
+// company pages, the guides and the trust badges the owner wants kept. Every
+// link the old footer had is still here, plus the pages added since the
+// migration (hubs, shipping, guides).
+import { guides } from '../lib/guides.js';
 import { toWebp } from '../lib/perf.js';
 
-const { page } = Astro.props;
-
-
-const ADDED = [
+const CATEGORIES = [
+  ['/product-category/boxes-by-material/', 'Boxes by Material'],
+  ['/product-category/boxes-by-type/', 'Boxes by Type'],
+  ['/product-category/boxes-by-size/', 'Boxes by Size'],
+  ['/product-category/boxes-by-color/', 'Boxes by Color'],
+  ['/product-category/boxes-by-customization/', 'Boxes by Customization'],
+  ['/product-category/complementary-food-packaging/', 'Complementary Food Packaging'],
+  ['/product-category/food-occasion-packaging/', 'Catering and Meal Boxes'],
+  ['/products/', 'All Products'],
+];
+const COMPANY = [
+  ['/about-us/', 'About Us'],
+  ['/contact-us/', 'Contact Us'],
   ['/burger-box-packaging/', 'Burger Box Packaging'],
   ['/wholesale-burger-boxes/', 'Wholesale Burger Boxes'],
   ['/shipping-delivery/', 'Shipping & Delivery'],
+  ['/refund_returns/', 'Refund and Returns Policy'],
+  ['/privacy-policy/', 'Privacy Policy'],
+  ['/terms-conditions/', 'Terms & Conditions'],
 ];
-
-// The new links follow the last item of the "Box Categories" list. Matched by
-// id rather than by its full markup: chromeDiff rewrites that item's class list
-// on the pages where it is the current menu item, and an exact-string match
-// silently skipped all fourteen of them.
-const LAST = /<li id="menu-item-716"[\s\S]*?<\/li>/;
-
-const extra = ADDED.map(([href, label], i) =>
-  `\n<li id="menu-item-tbb-${i + 1}" class="menu-item menu-item-type-post_type ` +
-  `menu-item-object-page menu-item-tbb-${i + 1}">` +
-  `<a href="https://theburgerboxes.com${href}">${label.replace('&', '&amp;')}</a></li>`).join('');
-
-const original = normalizePhone(region('footer', page));
-const footer = original.replace(LAST, (m) => m + extra);
-// An orphan page is the failure this exists to prevent, so a footer that did
-// not take the links fails the build rather than shipping quietly.
-if (footer === original) {
-  throw new Error(`Footer links not injected on ${page.route}: the anchor menu item was not found.`);
-}
+const top = guides.slice(0, 6);
+const year = new Date().getFullYear();
+const LOGO = toWebp('/wp-content/uploads/2024/08/Burger-Boxes-1-300x60.png');
 ---
-<Fragment set:html={toWebp(footer)} />
+<footer class="tbb-footer" id="rishi-footer">
+  <div class="tbb-footer-cta">
+    <div class="tbb-footer-wrap">
+      <div>
+        <h2>Ready to print your burger boxes?</h2>
+        <p>Send the size, style and quantity and we come back with wholesale pricing and a free digital proof. From $0.20 a box, minimum order 100.</p>
+      </div>
+      <div class="tbb-footer-cta-btns">
+        <a class="tbb-btn tbb-btn-yellow" href="#design-your-box">Design your box</a>
+        <a class="tbb-btn tbb-btn-ghost" href="tel:+15034614788">Call (503) 461-4788</a>
+      </div>
+    </div>
+  </div>
+  <div class="tbb-footer-wrap tbb-footer-cols">
+    <div class="tbb-footer-brand">
+      <a href="/" class="tbb-footer-logo"><img src={LOGO} alt="The Burger Boxes" width="300" height="60" loading="lazy" decoding="async" /></a>
+      <p>Custom burger boxes and food packaging printed to order for restaurants, food trucks, takeaways and caterers. Kraft, cardboard, corrugated and bagasse, in any size, with free design and free shipping.</p>
+      <ul class="tbb-footer-contact">
+        <li><a href="mailto:info@theburgerboxes.com">info@theburgerboxes.com</a></li>
+        <li><a href="tel:+15034614788">(503) 461-4788</a></li>
+        <li>409 N 7th Ave Unit #529, Phoenix, AZ 85013</li>
+      </ul>
+      <div class="tbb-footer-social">
+        <a href="https://www.facebook.com/theburgerboxes/" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8h3.3z"/></svg></a>
+        <a href="https://www.linkedin.com/company/105122863/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.9 21H3.2V8.8h3.7V21zM5 7.2A2.1 2.1 0 1 1 5 3a2.1 2.1 0 0 1 0 4.2zM21 21h-3.7v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.3V8.8h3.5v1.7h.1c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.5 4.4 5.6V21z"/></svg></a>
+      </div>
+    </div>
+    <nav class="tbb-footer-col" aria-label="Box categories">
+      <h3>Box Categories</h3>
+      <ul>{CATEGORIES.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </nav>
+    <nav class="tbb-footer-col" aria-label="Company">
+      <h3>Company</h3>
+      <ul>{COMPANY.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+    </nav>
+    <nav class="tbb-footer-col" aria-label="Guides">
+      <h3>Guides</h3>
+      <ul>{top.map((g) => <li><a href={`/${g.slug}/`}>{g.title.replace(/:.*$/, '')}</a></li>)}<li><a href="/category/information/">All guides</a></li></ul>
+    </nav>
+  </div>
+  <div class="tbb-footer-bottom">
+    <div class="tbb-footer-wrap">
+      <p>© {year} The Burger Boxes. Custom burger packaging, printed in the USA.</p>
+      <img src={toWebp('/wp-content/uploads/2024/10/certificate.png')} alt="Secure checkout and business verification badges" width="564" height="72" loading="lazy" decoding="async" />
+    </div>
+  </div>
+</footer>

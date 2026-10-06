@@ -10,6 +10,7 @@ import { stripPasteResidue, normalizePhone } from '../lib/schema.js';
 import { assertPriceVisible } from '../lib/offercheck.js';
 import { applyOnpage, pageFaqs, faqSchema } from '../lib/onpage.js';
 import { toWebp, paintHeroFirst } from '../lib/perf.js';
+import { DESIGN_TOOL_SCRIPT } from '../lib/designtool.js';
 import FaqSection from '../components/FaqSection.astro';
 
 // `_404` is served by src/pages/404.astro and `_search` by the /?s= endpoint,
@@ -56,4 +57,5 @@ assertPriceVisible(page.head, content, page.route, PRICE_TEXT);
   {showGuides && <div class="rishi-container"><GuideList heading="Guides" intro="Longer answers to the questions that come up before a specification is settled." /></div>}
   {faqs && <FaqSection faqs={faqs} />}
   {showQuote && <QuoteSection page={page} />}
+  {content.includes('class="tbb-dt"') && <Fragment set:html={DESIGN_TOOL_SCRIPT} />}
 </Shell>

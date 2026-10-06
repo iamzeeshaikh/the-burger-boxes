@@ -12,9 +12,12 @@
 //   extended inside the existing FAQ tab, so schemaFor() reads them the same
 //   way it reads the captured ones.
 import faqs from '../data/faqs.json' with { type: 'json' };
+import categoryContent from '../data/category-content.json' with { type: 'json' };
+import { designTool } from './designtool.js';
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const text = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 /** Keep the first <h1> in `html`; turn every later one into an <h2>. */
 function demoteExtraH1(html) {
@@ -27,7 +30,10 @@ function demoteExtraH1(html) {
 
 const HOME_H1 = `<div class="tbb-home-intro"><h1>Custom Burger Boxes, Printed Wholesale</h1>` +
   `<p>Burger boxes and burger packaging made to your size, board and print, from $0.20 a box ` +
-  `with a 100-unit minimum. Free design, free shipping, production in 7–10 business days.</p></div>`;
+  `with a 100-unit minimum. Free design, free shipping, production in 7–10 business days.</p>` +
+  `<p class="tbb-home-cta"><a class="tbb-btn tbb-btn-yellow" href="#design-your-box">Design your box</a>` +
+  `<a class="tbb-btn tbb-btn-white" href="/wholesale-burger-boxes/">Wholesale pricing</a></p></div>`;
+const DESIGN_TOOL_HOME = designTool({ route: '/', name: 'Burger Box' });
 
 const MOQ_FIXES = {
   // The captured article quoted a generic trade's numbers, not this printer's.
@@ -50,6 +56,20 @@ const MOQ_FIXES = {
   '/product/premium-burger-boxes/': [[/MOQ 500 units/g, 'MOQ 100 units']],
   '/product/printed-burger-boxes/': [[/(MOQ \(Minimum Order Quantity\)<\/td>\s*<td>)500/, '$1100']],
 };
+
+/** Index just past the balanced close of the div that `open` matches, or -1. */
+function blockEnd(html, open) {
+  const m = open.exec(html);
+  if (!m) return -1;
+  const re = /<div\b[^>]*>|<\/div>/g;
+  re.lastIndex = m.index;
+  let depth = 0;
+  for (let t = re.exec(html); t; t = re.exec(html)) {
+    depth += t[0] === '</div>' ? -1 : 1;
+    if (depth === 0) return t.index + t[0].length;
+  }
+  return -1;
+}
 
 /** Balanced-div end of a WooCommerce tab panel, or -1. */
 function panelEnd(html, name) {
@@ -124,7 +144,14 @@ export function applyOnpage(html, route) {
   if (route === '/') {
     out = out.replace(/<div class="eael-product-title"><h1>([\s\S]*?)<\/h1><\/div>/g,
       '<div class="eael-product-title"><h2>$1</h2></div>');
-    out = out.replace(/(<div data-elementor-type="wp-page" data-elementor-id="41"[^>]*>)/, `$1\n${HOME_H1}`);
+    // The intro sits inside the hero container, on its gradient, above the slides.
+    out = out.replace(/(<div[^>]*class="elementor-element elementor-element-03a6fa3 [^"]*"[^>]*>)/, `$1\n${HOME_H1}`);
+    // The design tool goes right before the "MOST SELLING PRODUCTS" section.
+    const heading = out.indexOf('MOST SELLING PRODUCTS');
+    const parent = out.lastIndexOf('e-con e-parent"', heading);
+    const open = out.lastIndexOf('<div ', parent);
+    if (heading === -1 || parent === -1) throw new Error('onpage: homepage product section not found');
+    out = out.slice(0, open) + DESIGN_TOOL_HOME + out.slice(open);
   } else if (route === '/contact-us/') {
     out = out.replace(/<h2( class="elementor-heading-title[^"]*")>contact us<\/h2>/, '<h1$1>Contact Us</h1>');
   } else {
@@ -137,6 +164,14 @@ export function applyOnpage(html, route) {
   }
 
   const cat = faqs.pages?.[route];
+  if (route.startsWith('/product-category/') && cat?.h1) {
+    // Buying guide + design tool below the product grid (before the FAQ and quote form).
+    const guide = categoryContent[route];
+    const block = (guide ? `<section class="tbb-cat-guide"><h2>${esc(guide.heading)}</h2>${guide.html}</section>` : '') +
+      designTool({ route, name: cat.h1.replace(/^Burger Boxes by /i, '').replace(/ Burger Boxes$/i, '') + (/^Burger Boxes by/i.test(cat.h1) ? ' Burger Boxes' : '') });
+    out = out.replace(/(<\/ul>\s*(?:<\/div>\s*)*<\/main>)/, (m) => block + m);
+    if (!out.includes('tbb-dt')) throw new Error(`onpage: design tool not placed on ${route}`);
+  }
   if (cat?.h1) {
     out = out.replace(/<h1 class="category-title">[^<]*<\/h1>/,
       `<h1 class="category-title">${esc(cat.h1)}</h1>` +
@@ -145,6 +180,14 @@ export function applyOnpage(html, route) {
 
   if (route.startsWith('/product/')) {
     out = extendProductFaq(out, route);
+    // The reviews tab had nothing in it (0 reviews, a form nobody used).
+    out = out.replace(/<li role="presentation" class="reviews_tab"[\s\S]*?<\/li>/, '');
+    out = out.replace(/<div class="woocommerce-Tabs-panel woocommerce-Tabs-panel--reviews[\s\S]*?(?=<div class="woocommerce-Tabs-panel woocommerce-Tabs-panel--specifications_tab)/, '');
+    // "Design Your Custom <product>" right after the tabs block.
+    const h1 = text(out.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] || 'Burger Box');
+    const tabsEnd = blockEnd(out, /<div class="woocommerce-tabs wc-tabs-wrapper">/);
+    if (tabsEnd === -1) throw new Error(`onpage: tabs block not found on ${route}`);
+    out = out.slice(0, tabsEnd) + designTool({ route, name: h1 }) + out.slice(tabsEnd);
     // The main gallery image is the page's largest element and WordPress
     // marked it loading="lazy"; the browser then waits for layout before it
     // even requests it (LCP 8.7s on mobile).

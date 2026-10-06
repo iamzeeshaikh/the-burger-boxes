@@ -990,5 +990,127 @@
     "required": false
    }
   ]
+ },
+ "design-tool": {
+  "form_name": "Design Your Custom Burger Box",
+  "email_subject": "New quote request from the box designer",
+  "success_message": "Thanks. Your quote request is on its way.",
+  "error_message": "An error occurred.",
+  "required_field_message": "This field is required.",
+  "invalid_message": "There's something wrong. The form is invalid.",
+  "server_message": "Your submission failed because of a server error.",
+  "redirect_to": "https://theburgerboxes.com/thank-you/",
+  "submit_actions": [
+   "email",
+   "redirect"
+  ],
+  "post_id": "0",
+  "fields": [
+   {
+    "id": "product",
+    "type": "text",
+    "label": "Product",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "size",
+    "type": "text",
+    "label": "Size",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "material",
+    "type": "text",
+    "label": "Board",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "printing",
+    "type": "text",
+    "label": "Printing",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "finishes",
+    "type": "text",
+    "label": "Finishes",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "quantity",
+    "type": "text",
+    "label": "Quantity",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "design",
+    "type": "text",
+    "label": "Design help",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "name",
+    "type": "text",
+    "label": "Name",
+    "placeholder": "",
+    "required": true
+   },
+   {
+    "id": "email",
+    "type": "email",
+    "label": "Email",
+    "placeholder": "",
+    "required": true
+   },
+   {
+    "id": "phone",
+    "type": "tel",
+    "label": "Phone",
+    "placeholder": "",
+    "required": true
+   },
+   {
+    "id": "company",
+    "type": "text",
+    "label": "Company",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "message",
+    "type": "textarea",
+    "label": "Notes",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "upload",
+    "type": "upload",
+    "label": "Artwork",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "website",
+    "type": "honeypot",
+    "label": "",
+    "placeholder": "",
+    "required": false
+   },
+   {
+    "id": "recaptcha",
+    "type": "recaptcha",
+    "label": "",
+    "placeholder": "",
+    "required": false
+   }
+  ]
  }
 }

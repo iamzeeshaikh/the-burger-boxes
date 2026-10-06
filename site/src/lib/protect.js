@@ -13,7 +13,7 @@
 // it does for the widgets Elementor renders elsewhere.
 import forms from '../data/forms.json' with { type: 'json' };
 
-const SITE_KEY = '6LcpH6wrAAAAAPLze8TWxIjfX9_5ZESZbznOycYV';
+export const SITE_KEY = '6LcpH6wrAAAAAPLze8TWxIjfX9_5ZESZbznOycYV';
 export const RECAPTCHA_SRC = 'https://www.google.com/recaptcha/api.js';
 
 // The four forms WordPress shipped with no guard at all. Listed explicitly

@@ -1,18 +1,24 @@
 ---
 // Visible FAQ block for pages that are not product pages (category archives,
-// hubs, guides, contact, about, the catalog). The same list feeds the page's
-// FAQPage JSON-LD via faqSchema(), so markup and page cannot drift apart.
-const { faqs, heading = 'Frequently Asked Questions' } = Astro.props;
+// hubs, guides, contact, about, the catalog, shipping). An accordion built on
+// <details>, so it works without JavaScript; the first answer is open. The
+// same list feeds the page's FAQPage JSON-LD via faqSchema(), so markup and
+// page cannot drift apart.
+const { faqs, heading = 'Frequently Asked Questions', intro = '' } = Astro.props;
 ---
 {faqs?.length > 0 && (
-  <section class="tbb-faq rishi-container" aria-labelledby="tbb-faq-title">
-    <h2 id="tbb-faq-title">{heading}</h2>
-    {faqs.map(({ q, a }) => (
-      <div class="tbb-faq-item">
-        <h3>{q}</h3>
-        <p set:html={a} />
-      </div>
-    ))}
+  <section class="tbb-faq" aria-labelledby="tbb-faq-title">
+    <div class="tbb-faq-head">
+      <h2 id="tbb-faq-title">{heading}</h2>
+      {intro && <p>{intro}</p>}
+    </div>
+    <div class="tbb-faq-list">
+      {faqs.map(({ q, a }, i) => (
+        <details class="tbb-faq-item" open={i === 0}>
+          <summary><h3>{q}</h3><span class="tbb-faq-icon" aria-hidden="true"></span></summary>
+          <div class="tbb-faq-a"><p set:html={a} /></div>
+        </details>
+      ))}
+    </div>
   </section>
 )}
-
