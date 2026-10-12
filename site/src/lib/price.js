@@ -36,6 +36,8 @@ const money = (n) => catalogue.currencySymbol + Number(n).toFixed(catalogue.deci
 const amount = money(PRICE);
 /** The figure itself, as every surface prints it. Asserted by ./offercheck.js. */
 export const PRICE_TEXT = Number(PRICE).toFixed(catalogue.decimals);
+/** A minimum-run order, which is what the Merchant feed lists (multipack = MOQ). */
+export const PACK_PRICE_TEXT = (Math.round(PRICE * MOQ * 100) / 100).toFixed(catalogue.decimals);
 const LABEL = 'Starting from';
 
 /** Grid tiles: label the amount, and correct any figure the capture froze in. */
@@ -63,7 +65,8 @@ function productPriceLine() {
     `<span class="tbb-price-label">${LABEL}</span> ` +
     `<span class="tbb-price-amount">${amount}</span> ` +
     '<span class="tbb-price-unit">per unit</span>' +
-    `<p class="tbb-price-note">Minimum order ${MOQ} units. Unit price falls as the ` +
+    `<p class="tbb-price-note">Minimum order ${MOQ} units. A minimum order of ${MOQ} boxes comes to ` +
+    `${money(PRICE * MOQ)}, with free shipping. Unit price falls as the ` +
     'quantity goes up &mdash; send us your size and quantity for a firm wholesale quote.</p>' +
     '</div>';
 }

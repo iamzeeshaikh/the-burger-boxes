@@ -5,6 +5,7 @@
 // own product data, so the feed cannot drift from what the pages say.
 import type { APIRoute } from 'astro';
 import feed from '../data/merchant.json';
+import { MOQ, PACK_PRICE_TEXT } from '../lib/price.js';
 
 const SITE = 'https://theburgerboxes.com';
 
@@ -26,7 +27,11 @@ export const GET: APIRoute = () => {
         (u: string) => `      <g:additional_image_link>${esc(u)}</g:additional_image_link>`),
       `      <g:condition>${esc(p.condition)}</g:condition>`,
       `      <g:availability>${esc(p.availability)}</g:availability>`,
-      `      <g:price>${esc(p.price)}</g:price>`,
+      // Boxes are sold in runs of at least MOQ, so the item is that run (multipack) at the
+      // run's price; a single box at the unit price cannot be bought. Product pages state
+      // the same figure ("A minimum order of 100 boxes comes to $20.00").
+      `      <g:price>${esc(PACK_PRICE_TEXT)} USD</g:price>`,
+      `      <g:multipack>${MOQ}</g:multipack>`,
       `      <g:brand>${cdata(p.brand)}</g:brand>`,
       p.product_type ? `      <g:product_type>${cdata(p.product_type)}</g:product_type>` : '',
       `      <g:identifier_exists>${esc(p.identifier_exists)}</g:identifier_exists>`,
