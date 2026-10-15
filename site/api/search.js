@@ -101,11 +101,11 @@ export default function handler(req, res) {
   const pageUrl = `${SITE}${current === 1 ? '/' : `/page/${current}/`}?s=${encodeURIComponent(query).replace(/%20/g, '+')}`;
   const title = `You searched for ${query} - The Burger Boxes`;
   const head = template.head
-    .replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`)
-    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
-    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(title)}$2`)
-    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${SITE}/search/${esc(query)}/$2`)
-    .replace(/(<link rel="alternate"[^>]*Search Results for[^>]*>)/,
+    .replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, (_, a, b) => `${a}${esc(title)}${b}`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, (_, a, b) => `${a}${esc(title)}${b}`)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, (_, a, b) => `${a}${SITE}/search/${esc(query)}/${b}`)
+    .replace(/(<link rel="alternate"[^>]*Search Results for[^>]*>)/, () =>
       `<link rel="alternate" type="application/rss+xml" title="The Burger Boxes &raquo; Search Results for &#8220;${esc(query)}&#8221; Feed" href="${SITE}/search/${encodeURIComponent(query).replace(/%20/g, '+')}/feed/rss2/" />`);
 
   const content = template.content;
@@ -116,9 +116,9 @@ export default function handler(req, res) {
   const navEnd = content.indexOf('</nav>', navStart) + '</nav>\t\t'.length;
 
   const prefix = content.slice(0, first)
-    .replace(/Search Result for:  [^<]*/, `Search Result for:  ${esc(query)}`)
+    .replace(/Search Result for:  [^<]*/, () => `Search Result for:  ${esc(query)}`)
     .replace(/(<input type="search" class="search-field" placeholder="Search" value=")[^"]*(")/,
-      `$1${esc(query)}$2`)
+      (_, a, b) => `${a}${esc(query)}${b}`)
     .replace(/Showing \d+ of \d+ Results/, `Showing ${shown.length} of ${hits.length} Results`);
   const between = content.slice(last, navStart >= 0 ? navStart : navEnd);
   const suffix = content.slice(navEnd >= 0 && navStart >= 0 ? navEnd : last);
