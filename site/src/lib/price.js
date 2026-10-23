@@ -81,7 +81,13 @@ const SHORT_DESC = '<div class="woocommerce-product-details__short-description">
 
 /** Page body: prices, the minimum, and the product page's price line. */
 export function applyPricing(html, route) {
-  let out = applyMoq(labelGridPrices(html));
+  let out = applyMoq(labelGridPrices(html))
+    // The captured template line said the final price "varies", which undercuts
+    // the fixed run price in the feed and the offer. Owner 2026-10-23: drop that
+    // clause, keep "Starting from".
+    .replace(/Starting From the (\S+) per piece\. Final price varies by quantity and customization\./g,
+      (_, amt) => `Starting from ${amt} per piece.`)
+    .replace(/\s*Final price varies by quantity and customization\.?/g, '');
 
   if (!route.startsWith('/product/')) return out;
   if (!bySlug[route.split('/')[2]]) return out;
