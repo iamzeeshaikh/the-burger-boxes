@@ -49,7 +49,13 @@ function labelGridPrices(html) {
     .replaceAll(
       '<span class="price"><span class="woocommerce-Price-amount amount">',
       `<span class="price"><span class="tbb-from-label">${LABEL}</span>` +
-      '<span class="woocommerce-Price-amount amount">');
+      '<span class="woocommerce-Price-amount amount">')
+    // The tile also names the minimum run and what it costs, which is the
+    // figure the Merchant feed and the JSON-LD offer carry (multipack 100).
+    .replace(
+      /(<span class="price"><span class="tbb-from-label">[\s\S]*?<\/bdi><\/span>)(<\/span>)/g,
+      // A function, not a "$1…$2" string: the amount itself starts with "$2".
+      (_, tile, close) => `${tile} <span class="tbb-pack-price">&middot; ${MOQ} for ${money(PRICE * MOQ)}</span>${close}`);
 }
 
 /** Add-to-cart starts at the minimum run, not at one box. */
@@ -92,7 +98,17 @@ export function applyPricing(html, route) {
   return out;
 }
 
-/** The JSON-LD offer in the head, so structured data and page agree. */
+/**
+ * The JSON-LD offer in the head, so structured data, page and feed agree.
+ *
+ * The Merchant feed sells the minimum run (price = PACK_PRICE_TEXT, g:multipack
+ * = MOQ). The offer used to say the per-unit 0.2 while the feed said 20.00 --
+ * the price mismatch Google reads as Misrepresentation (2026-10-23). Now the
+ * offer carries the run price and says how many boxes it buys.
+ */
 export function applySchemaPrice(head) {
-  return head.replace(/("price"\s*:\s*")[\d.]+(")/g, `$1${PRICE}$2`);
+  return head
+    .replace(/,"eligibleQuantity":\{[^{}]*\}/g, '')
+    .replace(/("price"\s*:\s*")[\d.]+(")/g,
+      `$1${PACK_PRICE_TEXT}$2,"eligibleQuantity":{"@type":"QuantitativeValue","value":${MOQ},"unitCode":"C62"}`);
 }
