@@ -14,6 +14,7 @@
 import faqs from '../data/faqs.json' with { type: 'json' };
 import categoryContent from '../data/category-content.json' with { type: 'json' };
 import { designTool } from './designtool.js';
+import anchorSections from '../data/anchor-sections.json' with { type: 'json' };
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -54,6 +55,9 @@ const MOQ_FIXES = {
   '/product/personalised-burger-boxes/': [[/(Minimum Order Quantity<\/strong><\/td>\s*<td>)500/g, '$1100'],
     [/(MOQ<\/strong><\/td>\s*<td>)500/g, '$1100']],
   '/product/premium-burger-boxes/': [[/MOQ 500 units/g, 'MOQ 100 units']],
+  // 2026-11-02: the FAQ dodged the question the rest of the page answers.
+  '/product/slider-burger-boxes/': [[/Please contact us for the current MOQ details\./,
+    'The minimum order is 100 boxes, and the unit price falls as the quantity goes up.']],
   '/product/printed-burger-boxes/': [[/(MOQ \(Minimum Order Quantity\)<\/td>\s*<td>)500/, '$1100']],
 };
 
@@ -176,6 +180,21 @@ export function applyOnpage(html, route) {
     out = out.replace(/<h1 class="category-title">[^<]*<\/h1>/,
       `<h1 class="category-title">${esc(cat.h1)}</h1>` +
       (cat.intro ? `<p class="tbb-cat-intro">${esc(cat.intro)}</p>` : ''));
+  }
+
+  // Extra sections for the pages that get backlinks (2026-11-02), added after
+  // the captured copy, never replacing it. The build fails if one cannot land.
+  const add = anchorSections[route];
+  if (add) {
+    if (add.before) {
+      const at = out.indexOf(add.before);
+      if (at === -1) throw new Error(`onpage: anchor section marker not found on ${route}`);
+      out = out.slice(0, at) + add.html + out.slice(at);
+    } else {
+      const end = panelEnd(out, 'description');
+      if (end === -1) throw new Error(`onpage: description panel not found on ${route}`);
+      out = out.slice(0, end) + `<div class="tbb-anchor-section">${add.html}</div>\n` + out.slice(end);
+    }
   }
 
   if (route.startsWith('/product/')) {

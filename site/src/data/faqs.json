@@ -809,7 +809,7 @@
    },
    {
     "q": "Are grease-resistant coatings on burger boxes PFAS-free?",
-    "a": "Ask your supplier to confirm the coating specification in writing before you order. Several US states now restrict intentionally added PFAS in food packaging, so it is a fair and common question. Include it in your quote request, and keep the confirmation on file in case a customer or inspector asks."
+    "a": "Ask your supplier to confirm the coating specification on the quote before you order. Several US states now restrict intentionally added PFAS in food packaging, so it is a fair and common question. Include it in your quote request, and keep the confirmation on file in case a customer or inspector asks."
    },
    {
     "q": "Can burger liners and wrap paper be printed with a logo?",
@@ -1203,7 +1203,7 @@
    },
    {
     "q": "What payment terms are normal for a burger box order?",
-    "a": "Expect to pay by bank transfer against an invoice, with cash on delivery as the alternative here. What matters more than the method is timing: ask when payment is due relative to proof approval and whether production starts before it clears. Get the answer in writing on the quote, alongside the lead time and shipping, so the invoice holds no surprises when the boxes arrive."
+    "a": "Expect to pay by bank transfer against an invoice, with cash on delivery as the alternative here. What matters more than the method is timing: ask when payment is due relative to proof approval and whether production starts before it clears. Get the answer on the quote, alongside the lead time and shipping, so the invoice holds no surprises when the boxes arrive."
    },
    {
     "q": "Is a 3D proof the same thing as a physical sample?",
@@ -1624,6 +1624,18 @@
    {
     "q": "Can I get a sample paper food tray before ordering in bulk?",
     "a": "Yes, physical samples are available on request so you can check size, strength and print before a bulk order. Every order also includes a free 2D proof and 3D mockup, so you can review the design before production begins."
+   }
+  ],
+  "/product/fried-chicken-boxes/": [
+   {
+    "q": "Can I order custom fried chicken boxes with my logo in a small first run?",
+    "a": "Yes. The minimum is 100 boxes per design, design help is free, and you approve a digital proof before printing starts, so a new shop or a single location can test a box before ordering in bulk."
+   }
+  ],
+  "/product/slider-burger-boxes/": [
+   {
+    "q": "Can custom slider boxes and full-size burger boxes go in one order?",
+    "a": "Yes. We print both in the same run with the same artwork scaled to each box, so the colors match across the menu. Each size has its own minimum of 100 boxes and you get one custom quote for the whole order."
    }
   ]
  }

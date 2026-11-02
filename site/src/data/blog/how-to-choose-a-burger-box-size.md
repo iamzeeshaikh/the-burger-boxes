@@ -41,7 +41,9 @@ Custom dimensions are worth it when your build is genuinely an odd shape, when y
 a burger and a side in one box without a divider rattling around, or when your volume
 is high enough that a slightly smaller box saves real money on board. Because every run
 here is printed to order anyway, cutting to your own dimensions costs no more in setup
-than taking a standard size.
+than taking a standard size. Sliders are the exception that rarely needs a fresh cut, since
+[custom slider boxes for mini burgers](/product/slider-burger-boxes/) already come in snug
+single, double and party-pack sizes.
 
 ## Sizing for delivery
 

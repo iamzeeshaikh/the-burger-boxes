@@ -49,8 +49,12 @@ export const RECAPTCHA_LOADER =
   `w.__tbbRcReady=function(){d.querySelectorAll('.g-recaptcha').forEach(function(el){if(el.querySelector('iframe')||el.getAttribute('data-rendered'))return;` +
   `el.setAttribute('data-rendered','1');try{grecaptcha.render(el,{sitekey:el.getAttribute('data-sitekey'),theme:el.getAttribute('data-theme')||'light',size:el.getAttribute('data-size')||'normal'})}catch(e){}})};` +
   `function arm(){var els=d.querySelectorAll('.g-recaptcha,.elementor-g-recaptcha');if(!els.length)return;` +
-  `if('IntersectionObserver' in w){var io=new IntersectionObserver(function(en){if(en.some(function(x){return x.isIntersecting})){io.disconnect();load()}},{rootMargin:'900px'});els.forEach(function(e){io.observe(e)})}else load();` +
-  `['pointerdown','keydown','touchstart'].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true})});setTimeout(load,8000)}` +
+  // 2026-11-02: product pages put a form within 900px of the top, so the
+  // observer fired at once and reCAPTCHA (5 chunks, ~900 KB) ate the main
+  // thread during load (PSI mobile TBT 1.7s, LCP 12-16s). It now waits for
+  // the visitor: first tap, key, scroll or focus. A form cannot be sent
+  // without one of those, and the widget renders in under a second.
+  `['pointerdown','keydown','touchstart','scroll','focusin','mousemove'].forEach(function(e){w.addEventListener(e,load,{once:true,passive:true})})}` +
   `if(d.readyState!=='loading')arm();else d.addEventListener('DOMContentLoaded',arm)})();</script>\n`;
 
 const GTAG_SRC = /<script[^>]*src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=AW-[^"]*"[^>]*><\/script>\s*/g;
@@ -114,4 +118,27 @@ export function toWebp(html) {
   if (!html || !WEBP.size) return html;
   return html.replace(/(\/wp-content\/uploads\/[^"'\s)<>]+?)\.(?:jpe?g|png)\b/gi,
     (m, stem) => (WEBP.has(stem + '.webp') ? stem + '.webp' : m));
+}
+
+// ---------------------------------------------------------------- alt text
+// The capture left the logo, social icons and trust/courier badges with
+// alt="" (2026-11-02 audit). Name them from the file, nothing else changes.
+const ALTS = [
+  [/\/Burger-Boxes-1[.-]/, 'The Burger Boxes logo'],
+  [/circle-linkedin/, 'The Burger Boxes on LinkedIn'],
+  [/fb-icon/, 'The Burger Boxes on Facebook'],
+  [/Secure-Site/, 'Secure site badge'],
+  [/SSL-Badge/, 'SSL secured badge'],
+  [/dmca-badge/, 'DMCA protected badge'],
+  [/\/DHL\./, 'Ships with DHL'],
+  [/\/FEDEX\./, 'Ships with FedEx'],
+];
+export function fillAlts(html) {
+  if (!html) return html;
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    if (!/\balt=""/.test(tag)) return tag;
+    const src = tag.match(/\bsrc="([^"]+)"/)?.[1] || '';
+    const hit = ALTS.find(([re]) => re.test(src));
+    return hit ? tag.replace(/\balt=""/, `alt="${hit[1]}"`) : tag;
+  });
 }

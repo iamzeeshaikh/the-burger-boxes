@@ -38,7 +38,9 @@ trade-off on a long journey rather than a problem with an obvious answer.
 
 The practical resolution is to stop treating the order as one thing. Vent what should stay
 crisp and seal what should stay hot: fries in a vented box, the burger in a closed one. One
-compromise box does neither job well.
+compromise box does neither job well. Fried chicken travels like fries, which is why
+[fried chicken boxes for delivery](/product/fried-chicken-boxes/) come with vent holes and a
+grease-resistant lining.
 
 ## Splitting the order
 

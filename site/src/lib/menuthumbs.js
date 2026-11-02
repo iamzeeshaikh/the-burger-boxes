@@ -12,10 +12,13 @@ const ANCHOR = /<a href="(https?:\/\/[^/"]+)(\/product\/[^"]+\/)"([^>]*)>(?!<img
 
 export function menuThumbs(html) {
   if (!html) return html;
-  return html.replace(ANCHOR, (m, origin, path, attrs) => {
+  return html.replace(ANCHOR, (m, origin, path, attrs, offset) => {
     const src = thumbs[path];
     if (!src) return m;
+    // The label follows the image inside the link; name the photo after it.
+    const label = (html.slice(offset + m.length).match(/^\s*([^<]+)/)?.[1] || '').trim();
+    const alt = label ? `${label} photo` : '';
     return `<a href="${origin}${path}"${attrs} class="tbb-menu-link">` +
-      `<img class="tbb-menu-thumb" src="${src}" alt="" width="44" height="44" loading="lazy" decoding="async">`;
+      `<img class="tbb-menu-thumb" src="${src}" alt="${alt.replace(/"/g, '&quot;')}" width="44" height="44" loading="lazy" decoding="async">`;
   });
 }

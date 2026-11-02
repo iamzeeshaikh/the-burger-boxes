@@ -49,7 +49,8 @@ a real cost.
 
 The rough rule: vent for fried items and anything that should stay crisp, seal for things
 that should stay hot, and if you sell both, use different packaging for each rather than
-one compromise box.
+one compromise box. That is why our [vented fried chicken boxes](/product/fried-chicken-boxes/)
+have small steam holes in the lid while most burger boxes stay closed.
 
 ## Bagasse, without a plastic lining
 

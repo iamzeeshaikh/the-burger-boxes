@@ -9,7 +9,7 @@ import { applyPricing, PRICE_TEXT, PACK_PRICE_TEXT } from '../lib/price.js';
 import { stripPasteResidue, normalizePhone } from '../lib/schema.js';
 import { assertPriceVisible } from '../lib/offercheck.js';
 import { applyOnpage, pageFaqs, faqSchema } from '../lib/onpage.js';
-import { toWebp, paintHeroFirst } from '../lib/perf.js';
+import { toWebp, paintHeroFirst, fillAlts } from '../lib/perf.js';
 import { DESIGN_TOOL_SCRIPT } from '../lib/designtool.js';
 import FaqSection from '../components/FaqSection.astro';
 
@@ -47,10 +47,10 @@ const showGuides = page.route === '/category/information/';
 // same honeypot + reCAPTCHA every other form on the site already has.
 const { html: guarded, needsScript } = protectForms(rewrite(page.content));
 // Every displayed price is a from-price, and each product page states its own.
-const content = toWebp(paintHeroFirst(normalizePhone(stripPasteResidue(applyPricing(guarded, page.route)))));
+const content = fillAlts(toWebp(paintHeroFirst(normalizePhone(stripPasteResidue(applyPricing(guarded, page.route))))));
 // A priced Product node on a page that never prints the price is the Merchant
 // Center mismatch; fail the build rather than ship one.
-assertPriceVisible(page.head, content, page.route, PACK_PRICE_TEXT);
+assertPriceVisible(page.head, content, page.route, PRICE_TEXT);
 ---
 <Shell page={page} schema={schema} needsRecaptcha={needsScript || showQuote}>
   <Fragment set:html={content} />

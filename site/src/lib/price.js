@@ -50,12 +50,11 @@ function labelGridPrices(html) {
       '<span class="price"><span class="woocommerce-Price-amount amount">',
       `<span class="price"><span class="tbb-from-label">${LABEL}</span>` +
       '<span class="woocommerce-Price-amount amount">')
-    // The tile also names the minimum run and what it costs, which is the
-    // figure the Merchant feed and the JSON-LD offer carry (multipack 100).
+    // Owner rule 2026-11-02: tiles show only "Starting from $X", never the
+    // pack total. The feed and the JSON-LD offer stay pack-priced.
     .replace(
       /(<span class="price"><span class="tbb-from-label">[\s\S]*?<\/bdi><\/span>)(<\/span>)/g,
-      // A function, not a "$1…$2" string: the amount itself starts with "$2".
-      (_, tile, close) => `${tile} <span class="tbb-pack-price">&middot; ${MOQ} for ${money(PRICE * MOQ)}</span>${close}`);
+      (_, tile, close) => `${tile} <span class="tbb-pack-price">per box</span>${close}`);
 }
 
 /** Add-to-cart starts at the minimum run, not at one box. */
@@ -71,9 +70,9 @@ function productPriceLine() {
     `<span class="tbb-price-label">${LABEL}</span> ` +
     `<span class="tbb-price-amount">${amount}</span> ` +
     '<span class="tbb-price-unit">per unit</span>' +
-    `<p class="tbb-price-note">Minimum order ${MOQ} units. A minimum order of ${MOQ} boxes comes to ` +
-    `${money(PRICE * MOQ)}, with free shipping. Unit price falls as the ` +
-    'quantity goes up &mdash; send us your size and quantity for a firm wholesale quote.</p>' +
+    // Owner rule 2026-11-02: "Starting from" per unit only, no pack total.
+    `<p class="tbb-price-note">Minimum order ${MOQ} boxes, with free shipping. The unit price ` +
+    'falls as the quantity goes up. Send us your size and quantity for a custom quote.</p>' +
     '</div>';
 }
 

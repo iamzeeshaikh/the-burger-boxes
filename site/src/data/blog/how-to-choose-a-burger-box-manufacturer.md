@@ -32,7 +32,7 @@ Ask for the board weight on the quote too. Two kraft boxes that look alike can d
 
 ## 5. Are the inks and coatings food-safe?
 
-Any box that touches food should be printed with food-safe inks on the outside and carry a food-grade, grease-resistant coating on the inside. Ask the supplier to state that in writing on the quote, and ask what the coating is. A straightforward supplier will tell you; an evasive answer is itself an answer.
+Any box that touches food should be printed with food-safe inks on the outside and carry a food-grade, grease-resistant coating on the inside. Ask the supplier to state that on the quote, and ask what the coating is. A straightforward supplier will tell you; an evasive answer is itself an answer.
 
 Grease resistance is a separate question from food safety. Before you decide between a coating and a liner, read [what actually stops a box leaking](/greaseproof-burger-packaging/).
 
@@ -71,7 +71,7 @@ Design is free here; send a logo, a color reference and a note on the tone you w
 
 ## Putting it together
 
-Ask all nine before a first order and you will have the answers in writing. A good manufacturer answers them without being chased; a vague answer is the information. The sizes you will be asked about run from mini 4x4x2 through XL 7x7x4 inches plus the 8x5x2.5 burger-and-chip, and custom dimensions cost no more to set up. If you have not measured yet, [measure the build before you pick a size](/how-to-choose-a-burger-box-size/).
+Ask all nine before a first order and keep the answers with your quote. A good manufacturer answers them without being chased; a vague answer is the information. The sizes you will be asked about run from mini 4x4x2 through XL 7x7x4 inches plus the 8x5x2.5 burger-and-chip, and custom dimensions cost no more to set up. If you have not measured yet, [measure the build before you pick a size](/how-to-choose-a-burger-box-size/).
 
 ## Get a quote
 

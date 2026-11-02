@@ -46,7 +46,10 @@ const NOW = page.route === '/thank-you/' || page.route === '/checkout/order-rece
 // Elementor enqueues reCAPTCHA's api.js in the footer, not the head.
 const hasRecaptcha = needsRecaptcha || page.head.includes('recaptcha/api.js') || page.bodyTail.includes('recaptcha/api.js');
 const head = (NOW ? NOW_FLAG : '') + DEFER_RUNTIME + stripEagerScripts(normalizePhone(rewrite(refreshOffers(applySchemaPrice(applySeo(page.head, page.route))))))
-  .replace(/"sameAs":\[\]/g, `"sameAs":${JSON.stringify(SAME_AS)}`) +
+  .replace(/"sameAs":\[\]/g, `"sameAs":${JSON.stringify(SAME_AS)}`)
+  // The capture carried an empty <link rel="icon" href="data:,"> ahead of the
+  // real icons, which some browsers pick, so the tab showed no favicon.
+  .replace(/<link rel="icon" href="data:,">\s*/g, '') +
   (extraSchema ? '\n' + extraSchema + '\n' : '') +
   (hasRecaptcha ? '\n' + RECAPTCHA_LOADER : '') +
   ANALYTICS_TAGS;
@@ -72,6 +75,14 @@ const [tailBefore, tailAfter = ''] = deferJoinchat(toWebp(stripEagerScripts(norm
 </html>
 
 <style is:global>
+
+  /* 2026-11-02: the homepage size table was 582px wide on a 390px phone and
+     made the whole page scroll sideways. Wide tables scroll inside themselves. */
+  @media (max-width: 767px) {
+    .elementor-widget-container > table, .woocommerce-Tabs-panel table, .tbb-cat-guide table {
+      display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    }
+  }
 
   /* ---- design pass 2026-10-06 (see src/lib/onpage.js) ---- */
   /* homepage category tiles: six in a five-column grid left an orphan */
