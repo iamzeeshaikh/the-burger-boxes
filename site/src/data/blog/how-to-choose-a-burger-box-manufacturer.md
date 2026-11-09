@@ -10,7 +10,7 @@ Most burger box suppliers look the same from the website. The differences show u
 
 Ask for the minimum in units and whether it applies per design, per size or per order. A supplier who says "100 units" but means 100 of each size, each in its own print run, is quoting something very different from 100 boxes total. Ask too what happens to the unit price between the minimum and the next break, because a low minimum at a high unit price can cost more than a higher minimum at a sensible one.
 
-Here the minimum is 100 units and the unit price starts from $0.20 and falls as quantity rises, as laid out under [wholesale burger box pricing by quantity](/wholesale-burger-boxes/).
+Here the minimum order (MOQ) is 100 units, starting from $0.20 per box and falling as quantity rises, as laid out under [wholesale burger box pricing by quantity](/wholesale-burger-boxes/).
 
 ## 2. Can I get a sample before I commit?
 
