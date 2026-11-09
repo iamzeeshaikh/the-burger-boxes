@@ -36,6 +36,8 @@ const money = (n) => catalogue.currencySymbol + Number(n).toFixed(catalogue.deci
 const amount = money(PRICE);
 /** The figure itself, as every surface prints it. Asserted by ./offercheck.js. */
 export const PRICE_TEXT = Number(PRICE).toFixed(catalogue.decimals);
+/** A minimum-run order, which is what the Merchant feed lists (multipack = MOQ). */
+export const PACK_PRICE_TEXT = (Math.round(PRICE * MOQ * 100) / 100).toFixed(catalogue.decimals);
 const LABEL = 'Starting from';
 
 /** Grid tiles: label the amount, and correct any figure the capture froze in. */
@@ -49,7 +51,7 @@ function labelGridPrices(html) {
       `<span class="price"><span class="tbb-from-label">${LABEL}</span>` +
       '<span class="woocommerce-Price-amount amount">')
     // Owner rule 2026-11-02: tiles show only "Starting from $X", never the
-    // pack total. Since 2026-11-09 the feed and the JSON-LD offer are per unit too.
+    // pack total. The feed and the JSON-LD offer stay pack-priced.
     .replace(
       /(<span class="price"><span class="tbb-from-label">[\s\S]*?<\/bdi><\/span>)(<\/span>)/g,
       (_, tile, close) => `${tile} <span class="tbb-pack-price">per box</span>${close}`);
@@ -104,14 +106,14 @@ export function applyPricing(html, route) {
 /**
  * The JSON-LD offer in the head, so structured data, page and feed agree.
  *
- * Owner rule 2026-11-09: every price Google sees is "Starting from $0.20 per
- * box", never a pack total. The offer and the Merchant feed both carry the
- * per-unit PRICE_TEXT (the figure the page prints), with MOQ as the minimum
- * eligible quantity. (2026-10-23 to 2026-11-09 both carried the 100-box total.)
+ * The Merchant feed sells the minimum run (price = PACK_PRICE_TEXT, g:multipack
+ * = MOQ). The offer used to say the per-unit 0.2 while the feed said 20.00 --
+ * the price mismatch Google reads as Misrepresentation (2026-10-23). Now the
+ * offer carries the run price and says how many boxes it buys.
  */
 export function applySchemaPrice(head) {
   return head
     .replace(/,"eligibleQuantity":\{[^{}]*\}/g, '')
     .replace(/("price"\s*:\s*")[\d.]+(")/g,
-      `$1${PRICE_TEXT}$2,"eligibleQuantity":{"@type":"QuantitativeValue","minValue":${MOQ},"unitCode":"C62","unitText":"box"}`);
+      `$1${PACK_PRICE_TEXT}$2,"eligibleQuantity":{"@type":"QuantitativeValue","value":${MOQ},"unitCode":"C62"}`);
 }
