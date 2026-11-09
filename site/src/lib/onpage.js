@@ -15,6 +15,7 @@ import faqs from '../data/faqs.json' with { type: 'json' };
 import categoryContent from '../data/category-content.json' with { type: 'json' };
 import { designTool } from './designtool.js';
 import anchorSections from '../data/anchor-sections.json' with { type: 'json' };
+import { applyMoqSweep } from './moq-sweep.js';
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -30,8 +31,8 @@ function demoteExtraH1(html) {
 }
 
 const HOME_H1 = `<div class="tbb-home-intro"><h1>Custom Burger Boxes, Printed Wholesale</h1>` +
-  `<p>Burger boxes and burger packaging made to your size, board and print, from $0.20 a box ` +
-  `with a 100-unit minimum. Free design, free shipping, production in 7–10 business days.</p>` +
+  `<p>Burger boxes and burger packaging made to your size, board and print, starting from $0.20 per box, ` +
+  `minimum order (MOQ) 100 boxes. Free design, free shipping, production in 7–10 business days.</p>` +
   `<p class="tbb-home-cta"><a class="tbb-btn tbb-btn-yellow" href="#design-your-box">Design your box</a>` +
   `<a class="tbb-btn tbb-btn-white" href="/wholesale-burger-boxes/">Wholesale pricing</a></p></div>`;
 const DESIGN_TOOL_HOME = designTool({ route: '/', name: 'Burger Box' });
@@ -166,6 +167,7 @@ export function applyOnpage(html, route) {
     if (!re.test(out)) throw new Error(`onpage: MOQ fix did not match on ${route}: ${re}`);
     out = out.replace(re, to);
   }
+  out = applyMoqSweep(out, route);
 
   const cat = faqs.pages?.[route];
   if (route.startsWith('/product-category/') && cat?.h1) {

@@ -28,7 +28,7 @@ export const GET: APIRoute = () => {
     '# The Burger Boxes',
     '',
     '> US printer of custom burger boxes and food packaging for restaurants, food trucks, takeaways and caterers. ' +
-      'Every box is printed to order: from $0.20 a unit, minimum order 100 units, free design and free US shipping, ' +
+      'Every box is printed to order: starting from $0.20 per box, minimum order (MOQ) 100 boxes, free design and free US shipping, ' +
       'production typically 7–10 business days after artwork approval.',
     '',
     'Contact: (503) 461-4788 · info@theburgerboxes.com · 409 N 7th Ave Unit #529, Phoenix, AZ 85013. ' +
