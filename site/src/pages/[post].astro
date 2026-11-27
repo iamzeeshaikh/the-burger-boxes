@@ -29,15 +29,27 @@ export function getStaticPaths() {
 
 const { file } = Astro.props;
 const mod = posts[file];
-const { title, description, published, updated } = mod.frontmatter;
+const { title, description, published, updated, image, faqs: ownFaqs } = mod.frontmatter;
 const slug = file.split('/').pop().replace(/\.md$/, '');
 const route = `/${slug}/`;
 const url = PROD_ORIGIN + route;
 
 // Brand suffix only when the whole title still fits in ~60 characters.
 const fullTitle = `${title} | The Burger Boxes`;
-const page = authoredPage({ route, title: fullTitle.length <= 60 ? fullTitle : title, description });
-const faqs = pageFaqs(route);
+const base = authoredPage({ route, title: fullTitle.length <= 60 ? fullTitle : title, description });
+// Optional front matter `image`: a root-relative path to one of the site's own
+// product photos. It feeds og:image, twitter:image and the BlogPosting node;
+// nothing is drawn in the article itself.
+const imageUrl = image ? PROD_ORIGIN + image : null;
+const page = imageUrl
+  ? { ...base, head: base.head.replace(/(<meta property="og:url" content="[^"]*" \/>)/,
+      `$1\n\t<meta property="og:image" content="${imageUrl}" />\n\t<meta name="twitter:image" content="${imageUrl}" />`) }
+  : base;
+if (imageUrl && !page.head.includes('property="og:image"')) throw new Error(`[post]: og:image did not land on ${route}`);
+// FAQs: a post may carry its own list in front matter (`faqs: [{ q, a }]`);
+// the earlier guides keep theirs in src/data/faqs.json. Either way the one
+// list feeds both the visible accordion and the single FAQPage block.
+const faqs = ownFaqs?.length ? ownFaqs : pageFaqs(route);
 const { Content } = mod;
 
 const schema = [{
@@ -49,6 +61,8 @@ const schema = [{
   datePublished: published,
   dateModified: updated || published,
   mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  ...(imageUrl ? { image: imageUrl } : {}),
+  author: { '@type': 'Organization', name: 'The Burger Boxes', url: PROD_ORIGIN + '/' },
   publisher: { '@type': 'Organization', name: 'The Burger Boxes', url: PROD_ORIGIN + '/' },
 }, {
   '@context': 'https://schema.org',
@@ -62,7 +76,7 @@ if (faqs) schema.push(faqSchema(route, faqs));
 ---
 <Shell page={page} schema={schema}>
   <PageBody postId={9100} title={title} crumb={title} route={route}>
-    <Content />
+    <div class="tbb-post-body"><Content /></div>
     <hr />
     <p>
       Need a price for a run? Send the size, style and quantity and we will come
@@ -73,3 +87,16 @@ if (faqs) schema.push(faqSchema(route, faqs));
     <GuideList heading="More guides" exclude={slug} />
   </PageBody>
 </Shell>
+
+<style is:global>
+  /* Article tables: the theme gives a table no rules at all, so rows of a
+     comparison ran together. Same line and tint as the FAQ accordion. */
+  .tbb-post-body table { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: 16px; line-height: 1.5; }
+  .tbb-post-body th, .tbb-post-body td { padding: 10px 14px; border: 1px solid #e6e3dc; text-align: left; vertical-align: top; }
+  .tbb-post-body thead th { background: #faf7f0; }
+  .tbb-post-body ol { margin: 20px 0 20px 40px; }
+  .tbb-post-body ol li:not(:last-child) { margin-bottom: 5px; }
+  @media (max-width: 767px) {
+    .tbb-post-body table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  }
+</style>

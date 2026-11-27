@@ -59,5 +59,5 @@ for url in order:
 out.append('</urlset>')
 out.append('')
 
-open(os.path.join(PUB, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(out))
+open(os.path.join(ROOT, 'src', 'data', 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(out))
 print('sitemap.xml: %d unique urls' % len(order))
