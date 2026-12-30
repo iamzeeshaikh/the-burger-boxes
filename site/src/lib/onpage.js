@@ -16,6 +16,7 @@ import categoryContent from '../data/category-content.json' with { type: 'json' 
 import { designTool } from './designtool.js';
 import anchorSections from '../data/anchor-sections.json' with { type: 'json' };
 import { applyMoqSweep } from './moq-sweep.js';
+import seoSections from '../data/seo-sections.json' with { type: 'json' };
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -173,7 +174,8 @@ export function applyOnpage(html, route) {
   if (route.startsWith('/product-category/') && cat?.h1) {
     // Buying guide + design tool below the product grid (before the FAQ and quote form).
     const guide = categoryContent[route];
-    const block = (guide ? `<section class="tbb-cat-guide"><h2>${esc(guide.heading)}</h2>${guide.html}</section>` : '') +
+    const more = seoSections[route]?.html || '';
+    const block = (guide ? `<section class="tbb-cat-guide"><h2>${esc(guide.heading)}</h2>${guide.html}${more}</section>` : '') +
       designTool({ route, name: cat.h1.replace(/^Burger Boxes by /i, '').replace(/ Burger Boxes$/i, '') + (/^Burger Boxes by/i.test(cat.h1) ? ' Burger Boxes' : '') });
     out = out.replace(/(<\/ul>\s*(?:<\/div>\s*)*<\/main>)/, (m) => block + m);
     if (!out.includes('tbb-dt')) throw new Error(`onpage: design tool not placed on ${route}`);
@@ -197,6 +199,29 @@ export function applyOnpage(html, route) {
       if (end === -1) throw new Error(`onpage: description panel not found on ${route}`);
       out = out.slice(0, end) + `<div class="tbb-anchor-section">${add.html}</div>\n` + out.slice(end);
     }
+  }
+
+  // Sections added in the 2026-12-30 SEO/AEO pass (src/data/seo-sections.json),
+  // after the captured copy and after any anchor section. The build fails if
+  // one cannot land.
+  const more = seoSections[route];
+  if (more && !route.startsWith('/product-category/')) {
+    if (more.before) {
+      const at = out.indexOf(more.before);
+      if (at === -1) throw new Error(`onpage: seo section marker not found on ${route}`);
+      out = out.slice(0, at) + more.html + out.slice(at);
+    } else if (route.startsWith('/product/')) {
+      const end = panelEnd(out, 'description');
+      if (end === -1) throw new Error(`onpage: description panel not found on ${route}`);
+      out = out.slice(0, end) + `<div class="tbb-anchor-section">${more.html}</div>\n` + out.slice(end);
+    } else {
+      const at = out.lastIndexOf('</main>');
+      if (at === -1) throw new Error(`onpage: no </main> to place the seo section on ${route}`);
+      out = out.slice(0, at) + more.html + out.slice(at);
+    }
+  }
+  if (more && route.startsWith('/product-category/') && !out.includes(more.html)) {
+    throw new Error(`onpage: seo section not placed on ${route}`);
   }
 
   if (route.startsWith('/product/')) {

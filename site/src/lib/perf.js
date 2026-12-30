@@ -139,6 +139,10 @@ export function fillAlts(html) {
     if (!/\balt=""/.test(tag)) return tag;
     const src = tag.match(/\bsrc="([^"]+)"/)?.[1] || '';
     const hit = ALTS.find(([re]) => re.test(src));
-    return hit ? tag.replace(/\balt=""/, `alt="${hit[1]}"`) : tag;
+    if (hit) return tag.replace(/\balt=""/, `alt="${hit[1]}"`);
+    // Product thumbnails (the /products/ slider) are named after the product:
+    // "Red-Burger-Boxes-1-300x300.jpg" -> "Red Burger Boxes".
+    const file = src.match(/\/wp-content\/uploads\/\d{4}\/\d{2}\/([A-Za-z-]+?Boxes)(?:-\d+)*(?:-\d+x\d+)?\.(?:jpe?g|png|webp)$/)?.[1];
+    return file ? tag.replace(/\balt=""/, `alt="${file.replace(/-/g, ' ')}"`) : tag;
   });
 }

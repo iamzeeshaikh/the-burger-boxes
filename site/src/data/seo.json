@@ -126,5 +126,25 @@
   "/product/snack-boxes/": {
     "title": "Snack Boxes Wholesale, Custom Printed | The Burger Boxes",
     "description": "Custom printed snack boxes at wholesale prices, with compartments for hot and cold food. Starting from $0.20 per box, MOQ 100, free design and free shipping."
+  },
+  "/product/sandwich-boxes/": {
+    "title": "Custom Sandwich Boxes With Lids Wholesale | The Burger Boxes",
+    "description": "Cardboard sandwich boxes with lids and window options for catering, takeaway and retail display. Wedge, clamshell and tuck-top styles, custom printed, MOQ 100."
+  },
+  "/product/french-fries-boxes/": {
+    "title": "Custom French Fries Boxes Wholesale | The Burger Boxes",
+    "description": "Custom printed French fries boxes in scoop, tray and fold-and-lock styles. Grease-resistant, food-grade board in small, medium and large sizes. MOQ 100."
+  },
+  "/product/food-delivery-bags/": {
+    "title": "Custom Food Delivery Bags Wholesale | The Burger Boxes"
+  },
+  "/product/white-burger-boxes/": {
+    "title": "White Burger Boxes Wholesale | The Burger Boxes"
+  },
+  "/product/biodegradable-burger-boxes/": {
+    "description": "Biodegradable burger boxes wholesale in natural kraft, recycled kraft and plant fiber board. Grease control, tight lid closure and custom printing. MOQ 100."
+  },
+  "/newsprint-burger-boxes/": {
+    "title": "Newsprint Burger Boxes: How the Look Is Printed"
   }
 }

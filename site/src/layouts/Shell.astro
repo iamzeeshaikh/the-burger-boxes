@@ -84,6 +84,33 @@ const [tailBefore, tailAfter = ''] = deferJoinchat(toWebp(stripEagerScripts(norm
     }
   }
 
+  /* ---- 2026-12-30: tables inside the added sections (src/data/seo-sections.json) ---- */
+  .tbb-table { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 18px; }
+  .tbb-table table { width: 100%; min-width: 460px; border-collapse: collapse; margin: 0; font-size: 15px; }
+  .tbb-table th, .tbb-table td { padding: 10px 12px; border: 1px solid #e6e3dc; text-align: left; vertical-align: top; line-height: 1.5; }
+  .tbb-table th { background: #faf7f0; font-weight: 600; }
+  @media (max-width: 767px) { .tbb-table table { display: table !important; } }
+
+  /* ---- 2026-12-30: phones show the product photo right under the title ----
+     The template stacks its two columns, so the gallery came after the intro
+     text and the quote form (about 1,600px down). On narrow screens the two
+     columns dissolve into one flex column and the widgets are re-ordered. */
+  @media (max-width: 767px) {
+    .single-product .elementor-element-750554c1 > .elementor-container { display: flex; flex-direction: column; padding: 0 10px; }
+    .single-product .elementor-element-750554c1 .elementor-element-237eece5,
+    .single-product .elementor-element-750554c1 .elementor-element-237eece5 > .elementor-widget-wrap,
+    .single-product .elementor-element-750554c1 .elementor-element-79321b34,
+    .single-product .elementor-element-750554c1 .elementor-element-79321b34 > .elementor-widget-wrap { display: contents; }
+    .single-product .elementor-element-3d2814c2 { order: 1; }
+    .single-product .elementor-element-16ed944 { order: 2; }
+    .single-product .elementor-element-70e33eab { order: 3; width: 100%; margin-bottom: 14px; }
+    .single-product .elementor-element-15735fb4 { order: 4; }
+    .single-product .elementor-element-2bb183f5 { order: 5; }
+    .single-product .elementor-element-ee37da7 { order: 6; }
+    .single-product .elementor-element-6d1d6ac { order: 7; }
+    .single-product .elementor-element-0af408d { order: 8; }
+  }
+
   /* ---- design pass 2026-10-06 (see src/lib/onpage.js) ---- */
   /* homepage category tiles: six in a five-column grid left an orphan */
   .elementor-widget-wc-categories ul.products.columns-5 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
