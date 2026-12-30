@@ -17,6 +17,7 @@ import { designTool } from './designtool.js';
 import anchorSections from '../data/anchor-sections.json' with { type: 'json' };
 import { applyMoqSweep } from './moq-sweep.js';
 import seoSections from '../data/seo-sections.json' with { type: 'json' };
+import { addNewProductTiles, NEW_PRODUCTS } from './newproducts.js';
 
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -129,12 +130,16 @@ function homepageGrid(html) {
   if (tiles <= GRID_VISIBLE) return html;
   const close = end + '</ul>'.length;
   return html.slice(0, close) +
-    `<p class="tbb-view-all"><a class="button" href="/products/">View all ${tiles} products</a></p>` +
+    `<p class="tbb-view-all"><a class="button" href="/products/">View all ${tiles + NEW_PRODUCTS.length} products</a></p>` +
     html.slice(close);
 }
 
 export function applyOnpage(html, route) {
   let out = html;
+
+  // Products added after the capture are listed in the grids first, so every
+  // later step (prices, MOQ, the blocks placed after a grid) sees them.
+  out = addNewProductTiles(out, route);
 
   // The "Secure Payment Methods" card strip (Visa, MasterCard, AmEx, PayPal) on
   // every product page advertised gateways the checkout does not offer.

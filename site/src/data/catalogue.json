@@ -830,6 +830,78 @@
    "categories": [
     "Food Occasion Packaging"
    ]
+  },
+  "9201": {
+   "id": "9201",
+   "name": "Pizza Boxes",
+   "slug": "pizza-boxes",
+   "url": "https://theburgerboxes.com/product/pizza-boxes/",
+   "sku": "",
+   "price": 0.2,
+   "image": "/wp-content/uploads/2026/12/custom-pizza-boxes-1-300x300.jpg",
+   "categories": [
+    "Complementary Food Packaging"
+   ]
+  },
+  "9202": {
+   "id": "9202",
+   "name": "Noodle Boxes",
+   "slug": "noodle-boxes",
+   "url": "https://theburgerboxes.com/product/noodle-boxes/",
+   "sku": "",
+   "price": 0.2,
+   "image": "/wp-content/uploads/2026/12/custom-noodle-boxes-1-300x300.jpg",
+   "categories": [
+    "Complementary Food Packaging"
+   ]
+  },
+  "9203": {
+   "id": "9203",
+   "name": "Taco Boxes",
+   "slug": "taco-boxes",
+   "url": "https://theburgerboxes.com/product/taco-boxes/",
+   "sku": "",
+   "price": 0.2,
+   "image": "/wp-content/uploads/2026/12/custom-taco-boxes-1-300x300.jpg",
+   "categories": [
+    "Complementary Food Packaging"
+   ]
+  },
+  "9204": {
+   "id": "9204",
+   "name": "Kids Meal Boxes",
+   "slug": "kids-meal-boxes",
+   "url": "https://theburgerboxes.com/product/kids-meal-boxes/",
+   "sku": "",
+   "price": 0.2,
+   "image": "/wp-content/uploads/2026/12/custom-kids-meal-boxes-1-300x300.jpg",
+   "categories": [
+    "Complementary Food Packaging"
+   ]
+  },
+  "9205": {
+   "id": "9205",
+   "name": "Popcorn Boxes",
+   "slug": "popcorn-boxes",
+   "url": "https://theburgerboxes.com/product/popcorn-boxes/",
+   "sku": "",
+   "price": 0.2,
+   "image": "/wp-content/uploads/2026/12/custom-popcorn-boxes-1-300x300.jpg",
+   "categories": [
+    "Complementary Food Packaging"
+   ]
+  },
+  "9206": {
+   "id": "9206",
+   "name": "Soup Containers",
+   "slug": "soup-containers",
+   "url": "https://theburgerboxes.com/product/soup-containers/",
+   "sku": "",
+   "price": 0.2,
+   "image": "/wp-content/uploads/2026/12/custom-soup-containers-1-300x300.jpg",
+   "categories": [
+    "Complementary Food Packaging"
+   ]
   }
  }
 }
