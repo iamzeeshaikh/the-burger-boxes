@@ -32,4 +32,4 @@ export function designTool({ route, name }) {
     + `</section>`;
 }
 
-export const DESIGN_TOOL_SCRIPT = '<script src="/design-tool.js?v=1" defer></script>';
+export const DESIGN_TOOL_SCRIPT = '<script src="/design-tool.js?v=2" defer></script>';

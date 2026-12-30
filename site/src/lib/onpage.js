@@ -137,6 +137,19 @@ function homepageGrid(html) {
 export function applyOnpage(html, route) {
   let out = html;
 
+  // One Large size across the site (2026-12-31): the product page and the feed
+  // say 6 x 6 x 3, the captured homepage table and one article said 3.5. Every
+  // size is an example; any custom size is made to order.
+  out = out
+    .replace('<td>Large Burger Boxes</td>\n      <td>6&quot; x 6&quot; x 3.5&quot;</td>', '<td>Large Burger Boxes</td>\n      <td>6&quot; x 6&quot; x 3&quot;</td>')
+    .replace('<b>Note:</b> Sizes are examples and fully customizable.', '<b>Note:</b> Sizes are examples. Any custom size is made to order.')
+    .replace('<strong>Large (6&#8243; x 6&#8243; x 3.5&#8243;):</strong>', '<strong>Large (6&#8243; x 6&#8243; x 3&#8243;):</strong>');
+  if (route === '/product/large-burger-boxes/') {
+    const cell = 'Standard: 6&#8243; × 6&#8243; × 3&#8243;<br />\nCustom sizes available';
+    if (!out.includes(cell)) throw new Error('onpage: Large Burger Boxes dimensions cell not found');
+    out = out.replace(cell, 'Standard: 6&#8243; × 6&#8243; × 3&#8243;<br />\nAny custom size is made to order');
+  }
+
   // Products added after the capture are listed in the grids first, so every
   // later step (prices, MOQ, the blocks placed after a grid) sees them.
   out = addNewProductTiles(out, route);

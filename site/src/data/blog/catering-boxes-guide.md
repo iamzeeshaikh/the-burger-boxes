@@ -21,7 +21,7 @@ Most catering work splits into two formats: one box per person, or one box per t
 | Mini | 4x4x2 | A single slider or a dessert |
 | Slider | 5x3x2.5 | One slider, a wrap half |
 | Standard | 5x5x3 | A sandwich or single burger |
-| Large | 6x6x3.5 | Sandwich with a side |
+| Large | 6x6x3 | Sandwich with a side |
 | Burger-and-chip | 8x5x2.5 | A full boxed meal |
 | Platter | Custom | Sandwiches or sliders for 6 to 12 |
 

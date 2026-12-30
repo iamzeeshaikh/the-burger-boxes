@@ -11,7 +11,7 @@ if (!mounts.length) return;
 
 const SIZES = [
   ['Mini', '4 × 4 × 2 in, sliders and kids meals'], ['Slider', '5 × 3 × 2.5 in, one or two sliders'],
-  ['Standard', '5 × 5 × 3 in, a regular single burger'], ['Large', '6 × 6 × 3.5 in, quarter-pounders and stacked builds'],
+  ['Standard', '5 × 5 × 3 in, a regular single burger'], ['Large', '6 × 6 × 3 in, quarter-pounders and stacked builds'],
   ['Double', '6.5 × 6.5 × 4 in, double patty with cheese'], ['Tall', '6 × 6 × 5 in, tower and loaded burgers'],
   ['XL', '7 × 7 × 4 in, oversized and challenge burgers'], ['Burger and chips', '8 × 5 × 2.5 in, burger plus a side'],
   ['Custom size', 'Enter your own dimensions'],

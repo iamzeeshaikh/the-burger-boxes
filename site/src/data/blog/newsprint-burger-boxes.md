@@ -62,7 +62,7 @@ Finish matters for this look. Matte keeps the paper feel; gloss fights it. Soft-
 
 ## How to order
 
-Pick a size from the standard range (mini 4x4x2, slider 5x3x2.5, standard 5x5x3, large 6x6x3.5, double 6.5x6.5x4, tall 6x6x5, XL 7x7x4 inches) or give your own dimensions. Choose kraft, recycled kraft or white SBS, and say whether the print is one-color black or full CMYK. Artwork is prepared free, and you approve a 2D and 3D proof before anything is printed. Samples are available on request.
+Pick a size from the standard range (mini 4x4x2, slider 5x3x2.5, standard 5x5x3, large 6x6x3, double 6.5x6.5x4, tall 6x6x5, XL 7x7x4 inches) or give your own dimensions. Choose kraft, recycled kraft or white SBS, and say whether the print is one-color black or full CMYK. Artwork is prepared free, and you approve a 2D and 3D proof before anything is printed. Samples are available on request.
 
 Production takes 7 to 10 business days after proof approval, with rush available when a launch date is fixed. Shipping is free to the US, UK, Canada and Australia. Payment is by bank transfer against invoice or cash on delivery. If you are unsure which size to start from, [measure the build before picking a size](/how-to-choose-a-burger-box-size/) and send the three figures with your request.
 

@@ -10,8 +10,8 @@
 // gates. Nothing about price is decided in this file.
 //
 // The new products are in catalogue.json (so the price line, the cart and
-// /llms.txt know them) and are deliberately NOT in merchant.json: the Merchant
-// feed is a separate decision.
+// /llms.txt know them). Their Merchant feed items were added to merchant.json
+// on 2026-12-31 as gla_<id>, like every other product.
 import pages from '../data/pages.json' with { type: 'json' };
 import catalogue from '../data/catalogue.json' with { type: 'json' };
 import products from '../data/new-products.json' with { type: 'json' };

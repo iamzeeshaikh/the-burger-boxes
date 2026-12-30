@@ -114,7 +114,7 @@
     },
     {
      "q": "What is the difference between large, double and XL burger boxes?",
-     "a": "In our example sizes, a large box is 6x6x3.5 inches, a double is 6.5x6.5x4 inches and an XL is 7x7x4 inches. Large suits oversized single-patty burgers and brioche buns, double handles two patties with extra height, and XL fits giant specialty burgers or a burger with a small side. All three are starting points that can be adjusted by fractions of an inch."
+     "a": "In our example sizes, a large box is 6x6x3 inches, a double is 6.5x6.5x4 inches and an XL is 7x7x4 inches. Large suits oversized single-patty burgers and brioche buns, double handles two patties with extra height, and XL fits giant specialty burgers or a burger with a small side. All three are starting points that can be adjusted by fractions of an inch."
     },
     {
      "q": "Should one box size cover my whole menu, or should I order several?",
@@ -342,7 +342,7 @@
     },
     {
      "q": "What size burger box do most restaurants start with?",
-     "a": "A standard 5x5x3 inch box fits most single-patty burgers on a regular bun. From there, restaurants add a 6x6x3.5 large or 6.5x6.5x4 double for bigger builds, a 4x4x2 mini for sliders and kids' meals, and a 6x6x5 tall box for stacked specialties. All of these are starting points, and each box is cut to your measured dimensions."
+     "a": "A standard 5x5x3 inch box fits most single-patty burgers on a regular bun. From there, restaurants add a 6x6x3 large or 6.5x6.5x4 double for bigger builds, a 4x4x2 mini for sliders and kids' meals, and a 6x6x5 tall box for stacked specialties. All of these are starting points, and each box is cut to your measured dimensions."
     },
     {
      "q": "Which finish should I choose for a burger box?",
@@ -843,7 +843,7 @@
   "/how-to-choose-a-burger-box-size/": [
    {
     "q": "What size box fits a quarter-pound burger?",
-    "a": "A standard 5x5x3 inch box fits most quarter-pound burgers with regular toppings. If your bun is larger than about 4.5 inches across, or the build is stacked high with bacon and onion rings, step up to a 6x6x3.5 inch large box. Measure your actual burger, since bun sizes vary widely between bakeries."
+    "a": "A standard 5x5x3 inch box fits most quarter-pound burgers with regular toppings. If your bun is larger than about 4.5 inches across, or the build is stacked high with bacon and onion rings, step up to a 6x6x3 inch large box. Measure your actual burger, since bun sizes vary widely between bakeries."
    },
    {
     "q": "What size box do I need for a double cheeseburger?",
@@ -859,7 +859,7 @@
    },
    {
     "q": "What size box suits a smash burger?",
-    "a": "Smash burgers are wide and low, so they need footprint more than height. A 6x6x3.5 inch large box often fits better than a taller standard box, because crispy patty edges can extend past the bun. If the build is still low, a custom shallower depth stops it sliding around."
+    "a": "Smash burgers are wide and low, so they need footprint more than height. A 6x6x3 inch large box often fits better than a taller standard box, because crispy patty edges can extend past the bun. If the build is still low, a custom shallower depth stops it sliding around."
    },
    {
     "q": "What size box works for a kids' burger?",
@@ -1249,7 +1249,7 @@
    },
    {
     "q": "Which box size works for a boxed breakfast?",
-    "a": "A standard 5x5x3 inch box takes a pastry or a breakfast sandwich on its own, and a large 6x6x3.5 adds room for a piece of fruit or a yogurt pot. For a fuller tray, the 8x5x2.5 burger-and-chip box gives a long, shallow format that lays items side by side. Cold breakfasts suit a sandwich box with a window; hot ones should stay closed and coated."
+    "a": "A standard 5x5x3 inch box takes a pastry or a breakfast sandwich on its own, and a large 6x6x3 adds room for a piece of fruit or a yogurt pot. For a fuller tray, the 8x5x2.5 burger-and-chip box gives a long, shallow format that lays items side by side. Cold breakfasts suit a sandwich box with a window; hot ones should stay closed and coated."
    },
    {
     "q": "Does a white catering box show grease marks more than a kraft one?",
@@ -1365,7 +1365,7 @@
    },
    {
     "q": "Can one branded design be used across different burger box sizes?",
-    "a": "Yes, we adapt one branded design to every size you order, so a single, double and large burger box all look like part of the same family. Common sizes include 5x5x3, 6x6x3.5 and 6.5x6.5x4 inches, and our design team resizes the layout for free."
+    "a": "Yes, we adapt one branded design to every size you order, so a single, double and large burger box all look like part of the same family. Common sizes include 5x5x3, 6x6x3 and 6.5x6.5x4 inches, and our design team resizes the layout for free."
    },
    {
     "q": "Can I check my branded burger box before the full run is made?",
@@ -1391,7 +1391,7 @@
    },
    {
     "q": "What sizes are available for corrugated burger boxes?",
-    "a": "Corrugated burger boxes are made to any size you need. Popular starting points are 5x5x3 inches for a standard burger, 6x6x3.5 inches for a large burger and 6.5x6.5x4 inches for a double, and the extra board strength suits the larger sizes well."
+    "a": "Corrugated burger boxes are made to any size you need. Popular starting points are 5x5x3 inches for a standard burger, 6x6x3 inches for a large burger and 6.5x6.5x4 inches for a double, and the extra board strength suits the larger sizes well."
    },
    {
     "q": "How much do corrugated burger boxes cost per unit?",
@@ -1547,7 +1547,7 @@
    },
    {
     "q": "What sizes do cardboard hamburger boxes come in?",
-    "a": "Cardboard hamburger boxes are made in any custom size. Common starting points are 5x5x3 inches for a standard burger, 6x6x3.5 inches for a large burger and 6.5x6.5x4 inches for a double, with 8x5x2.5 inches for a burger and fries combo."
+    "a": "Cardboard hamburger boxes are made in any custom size. Common starting points are 5x5x3 inches for a standard burger, 6x6x3 inches for a large burger and 6.5x6.5x4 inches for a double, with 8x5x2.5 inches for a burger and fries combo."
    },
    {
     "q": "Is a cardboard burger box strong enough for a double burger?",
