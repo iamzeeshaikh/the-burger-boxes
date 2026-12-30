@@ -34,6 +34,8 @@ export const GET: APIRoute = () => {
       `      <g:multipack>${MOQ}</g:multipack>`,
       `      <g:brand>${cdata(p.brand)}</g:brand>`,
       p.product_type ? `      <g:product_type>${cdata(p.product_type)}</g:product_type>` : '',
+      p.google_product_category
+        ? `      <g:google_product_category>${esc(p.google_product_category)}</g:google_product_category>` : '',
       `      <g:identifier_exists>${esc(p.identifier_exists)}</g:identifier_exists>`,
       ...(p.shipping_countries || []).map((c: string) =>
         `      <g:shipping>\n        <g:country>${esc(c)}</g:country>\n` +
