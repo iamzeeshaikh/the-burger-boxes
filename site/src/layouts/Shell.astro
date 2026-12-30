@@ -85,7 +85,22 @@ const [tailBefore, tailAfter = ''] = deferJoinchat(toWebp(stripEagerScripts(norm
   }
 
   /* ---- 2026-12-30: tables inside the added sections (src/data/seo-sections.json) ---- */
-  .tbb-table { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 18px; }
+  /* A plugin stylesheet sets width: fit-content on every direct child of a tab
+     panel; with a table inside, the added section grew wider than a phone
+     screen and its text was cut off. The panel id outranks that rule. */
+  #tab-description > .tbb-anchor-section { width: auto !important; max-width: 100% !important; }
+  /* The same plugin rule (width: fit-content on direct children of
+     .entry-content) made a table wrapper on the authored pages wider than a
+     phone screen; the repeated class is only there to outrank it. */
+  .entry-content > .tbb-table.tbb-table.tbb-table.tbb-table.tbb-table.tbb-table.tbb-table { width: 100% !important; max-width: 100% !important; }
+  /* The category guide and the design section sit inside the product grid.
+     On phones that grid has two columns, and after an odd number of products
+     they landed in the second column and ran off the screen. */
+  ul.products > .tbb-cat-guide, ul.products > .tbb-dt { grid-column: 1 / -1; min-width: 0; }
+  ul.products > .tbb-cat-guide { width: 100%; box-sizing: border-box; }
+  /* width 0 + min-width 100%: the wrapper fills its container but never
+     widens it, so a wide table scrolls inside instead of pushing the page. */
+  .tbb-table { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 18px; width: 0; min-width: 100%; box-sizing: border-box; }
   .tbb-table table { width: 100%; min-width: 460px; border-collapse: collapse; margin: 0; font-size: 15px; }
   .tbb-table th, .tbb-table td { padding: 10px 12px; border: 1px solid #e6e3dc; text-align: left; vertical-align: top; line-height: 1.5; }
   .tbb-table th { background: #faf7f0; font-weight: 600; }
